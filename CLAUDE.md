@@ -1,0 +1,46 @@
+# hr-job-alerts: working rules
+
+Personal job-search tool for one user. It polls job boards several times a day for HR and recruiting postings in Morocco and pushes a Telegram alert for each posting it has never seen. A small, frequent poller: no Excel, no weekly sweep. It descends from job-radar (`zakariaamoukhliss/jobscrapper`, package `jobradar`): copy small clean pieces from it, never the whole thing.
+
+## Scope (decided, v1 deliberately broad; the user rescopes after the first pass)
+- Roles: the HR family, FR + EN titles. Core: Recruiter / Talent Acquisition. Also accepted: sourcer, recruitment assistant or coordinator, and every HR-adjacent role (HR business partner, generalist, admin, payroll, training, HR management, ...). Each alert carries the family it matched, so core recruiter roles are distinguishable at a glance.
+- Place: Morocco-wide. Postings outside Morocco are dropped (Rekrute lists other countries). The city is recorded on every posting when known, so narrowing to Casablanca in v2 is a config change. No remote or hybrid detection or classification. No worldwide or remote-only searches.
+- Employers and contracts: all. No staffing-agency filtering or tagging; all contract types, internships included.
+- Cadence: at least 5 polls a day. Exact schedule set after the spike.
+- Alerts: Telegram, as soon as a never-seen posting appears. Latency = polling interval + the board's own lag. Never promise minute-level alerts, in docs or in messages.
+- Sources: Rekrute, Indeed (Morocco), LinkedIn guest endpoint (no login). The user accepted the terms risk for all three as a personal tool (decisions.md). Emploi.ma and Dreamjob stay optional, only if a spike shows value.
+- Host: Railway (the user's existing account), provisionally. Confirmed after the spike and a check on Railway's real egress IP.
+
+## Principles
+1. **Company level only.** Never store, log or send recruiter names, emails, phone numbers or other personal data. JobSpy's `emails` field is dropped in the adapter. Job descriptions are free text that routinely carries recruiter contact details, so they are not persisted either (DB or snapshot). Adapters keep an allowlist of fields, not a denylist (see decisions.md).
+2. **Sources are plug-ins.** `fetch()` does the network and fills `last_raw`; `parse(records)` is a pure classmethod so it can be replayed and tested.
+3. **Raw snapshot per run** (after the personal-data strip), so parsers can be fixed without re-scraping. Prune after about 14 days.
+4. **Failures are loud, redefined.** Zero NEW postings is normal and never an error. What must alert: a source that is blocked, erroring or silently returning nothing. JobSpy swallows HTTP errors and returns an empty result, so "blocked" and "quiet" look identical; a wider canary search (for example a 7-day window) tells them apart. Failure alerts go through the same Telegram channel as job alerts, throttled so they don't spam. A dead poller also looks like a quiet day: Phase 3 needs a heartbeat (proposal in decisions.md).
+5. **Idempotent.** The same posting is never notified twice: not on re-runs, not on overlapping polls (a lock prevents them), not when the same job is listed on two sites. "New" is decided by our own `first_seen` in the DB, never by `date_posted` (date-only on both JobSpy sources).
+6. **Config, not code.** Search terms, title rules and families, country, schedule, sources and throttles live in `config/*.yaml`.
+
+## Guardrails
+- Secrets (Telegram token and chat id, anything else) in `.env` locally and in Railway variables, never committed, never pasted in chat. `.env.example` lists the names.
+- Respect robots.txt and terms. Rate-limit with delays and retries, and stay small. On 401/403/429, stop that source for the run; do not hammer.
+- Store only what is needed.
+- Pin `python-jobspy==1.1.82`. Changing the pin needs a row in decisions.md.
+- `--seed` fills the DB silently, with no alerts. It is also how a source added later is introduced, so a new source never floods the phone with old postings.
+- Anonymous employers ("confidentiel", no company) are never merged across sources.
+- Railway cron schedules are UTC and only approximate. The app, not the cron expression, decides whether a poll is due, using the schedule in config interpreted in `Africa/Casablanca` (Morocco moves to UTC+0 during Ramadan).
+- Log every non-obvious decision in `docs/decisions.md` (Date | Status | Decision | Why).
+- Sandbox lesson: the old cloud sandbox blocked the job domains until its network policy was changed. If a domain is denied, tell the user which domain to allow; do not work around it.
+
+## Phase gates (stop for user approval at each)
+0 Spike (findings only, in `docs/spike.md`; throwaway probes live in `spike/`, nothing imports them, no pipeline code) -> 1 Skeleton, SQLite, one source, the Telegram notifier, silent seeding -> 2 The other two sources and cross-source dedupe -> 3 Scheduling on the chosen host, health checks, runbook.
+
+**Current: Phase 0. The spike plan was revised after the user's answers (Morocco-wide, broad HR, Railway) and is waiting for approval (`docs/spike-plan.md`). No searches run, no production code. Do not write production code before the spike is approved.**
+
+## Layout (target, created from Phase 1)
+`config/` (search, sources, schedule, notify yaml) · `src/<package>/{sources,pipeline,storage,notify}` · `tests/fixtures` (trimmed saved records, no emails, no descriptions) · `data/` (gitignored locally; on Railway the SQLite file and snapshots live on a mounted volume) · `docs/` · `spike/` (throwaway)
+
+## Reuse from job-radar
+Take shape and small pieces from: `sources/_jobspy.py` (adapter, `_split_location`), `sources/base.py` (Source, SourceError), `sources/rekrute.py` (card parser, retry on 429/5xx), `retry.py`, `storage/db.py` (idempotent upsert, runs table), `pipeline/dedupe.py` (company key + token similarity), `docs/sources.md` (recon notes). Do not carry over: Excel output, LLM labelling, IT scoring, weekly orchestration, the new/open/missing/closed lifecycle.
+
+## Dev notes
+- Setup and commands go in `README.md` (Phase 1). Tests: `pytest`, fixtures are trimmed JobSpy/Rekrute records.
+- Sources implement `fetch()` (network, fills `last_raw`) and a pure `parse(records)`.

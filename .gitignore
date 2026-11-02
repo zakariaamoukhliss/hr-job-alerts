@@ -1,0 +1,15 @@
+# Secrets: never committed (Telegram token, chat id, anything else)
+.env
+.env.*
+!.env.example
+
+# Local state: SQLite DB, raw snapshots, logs, spike output
+data/
+spike/out/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
