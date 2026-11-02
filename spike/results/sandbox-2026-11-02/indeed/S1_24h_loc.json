@@ -1,0 +1,140 @@
+{
+ "label": "S1_24h_loc",
+ "source": "indeed",
+ "params": {
+  "search_term": "ressources humaines",
+  "hours_old": 24,
+  "results_wanted": 300,
+  "location": "Morocco"
+ },
+ "n_rows": 5,
+ "error": null,
+ "n_requests": 2,
+ "secs": 0.8,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:13:24+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 18243,
+   "secs": 0.5,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "ressources humaines",
+    "where": "Morocco",
+    "radius": "50",
+    "start_h": "24",
+    "cursor": false
+   },
+   "results": 5,
+   "next_cursor": false
+  },
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:13:24+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 18243,
+   "secs": 0.2,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "ressources humaines",
+    "where": "Morocco",
+    "radius": "50",
+    "start_h": "24",
+    "cursor": false
+   },
+   "results": 5,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:13:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 3"
+  },
+  {
+   "ts": "2026-11-02T12:13:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 2 / 3"
+  },
+  {
+   "ts": "2026-11-02T12:13:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-7a183f855226daad",
+   "site": "indeed",
+   "title": "Responsable Ressources Humaines Expert en Agroalimentaire",
+   "company": "KWIKS FRC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7a183f855226daad",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-6bd7f1106945ec49",
+   "site": "indeed",
+   "title": "ASSISTANT(E) RH",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6bd7f1106945ec49",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-847c81feb19047d5",
+   "site": "indeed",
+   "title": "Chargé de Développement RH",
+   "company": "Caisse de Dépôt et de Gestion - CDG",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=847c81feb19047d5",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a40615756fe69d53",
+   "site": "indeed",
+   "title": "Responsable administratif, paie et facturation (H/F)",
+   "company": "GTI",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a40615756fe69d53",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-0b73a8f62ac459d2",
+   "site": "indeed",
+   "title": "HR AFFAIRS SPECIALIST (CHARGÉ(E) DES AFFAIRES RH) – Kénitra",
+   "company": null,
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=0b73a8f62ac459d2",
+   "desc_mentions_casablanca": false
+  }
+ ]
+}

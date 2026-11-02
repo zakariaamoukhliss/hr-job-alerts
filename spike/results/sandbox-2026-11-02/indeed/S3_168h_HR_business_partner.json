@@ -1,0 +1,99 @@
+{
+ "label": "S3_168h_HR_business_partner",
+ "source": "indeed",
+ "params": {
+  "search_term": "HR business partner",
+  "hours_old": 168,
+  "results_wanted": 100
+ },
+ "n_rows": 1,
+ "error": null,
+ "n_requests": 2,
+ "secs": 0.7,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:23+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 4788,
+   "secs": 0.5,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "HR business partner",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 1,
+   "next_cursor": false
+  },
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:24+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 4788,
+   "secs": 0.16,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "HR business partner",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 1,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:14:23+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 2 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 2"
+  },
+  {
+   "ts": "2026-11-02T12:14:24+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-847c81feb19047d5",
+   "site": "indeed",
+   "title": "Chargé de Développement RH",
+   "company": "Caisse de Dépôt et de Gestion - CDG",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=847c81feb19047d5",
+   "desc_mentions_casablanca": false
+  }
+ ]
+}

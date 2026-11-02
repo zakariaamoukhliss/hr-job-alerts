@@ -1,0 +1,259 @@
+{
+ "label": "S2_720h_recruiter",
+ "source": "indeed",
+ "params": {
+  "search_term": "recruiter",
+  "hours_old": 720,
+  "results_wanted": 200
+ },
+ "n_rows": 17,
+ "error": null,
+ "n_requests": 2,
+ "secs": 0.9,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:13:48+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 95974,
+   "secs": 0.57,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "recruiter",
+    "where": null,
+    "radius": null,
+    "start_h": "720",
+    "cursor": false
+   },
+   "results": 17,
+   "next_cursor": false
+  },
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:13:48+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 95974,
+   "secs": 0.2,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "recruiter",
+    "where": null,
+    "radius": null,
+    "start_h": "720",
+    "cursor": false
+   },
+   "results": 17,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:13:48+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:48+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 2 / 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:49+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:49+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-02696d629c2539a5",
+   "site": "indeed",
+   "title": "Riad Manager",
+   "company": null,
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-31",
+   "job_url": "https://ma.indeed.com/viewjob?jk=02696d629c2539a5",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-bf78929ea55ba5e0",
+   "site": "indeed",
+   "title": "Chargé(e) de Recrutement - Retail",
+   "company": "CFG Bank",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=bf78929ea55ba5e0",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-c08ad6203e7f8d04",
+   "site": "indeed",
+   "title": "Advanced Quality and Laboratory Coordinator TAC",
+   "company": "Lear Corporation",
+   "location": "Charf-Mghogha, 1, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=c08ad6203e7f8d04",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-593b1304ac7a8e5c",
+   "site": "indeed",
+   "title": "Laboratory Quality Engineer - TAC",
+   "company": "Lear Corporation",
+   "location": "Charf-Mghogha, 1, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=593b1304ac7a8e5c",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-ccdb2e882262b9bf",
+   "site": "indeed",
+   "title": "Warehouse Leader",
+   "company": "Magna International",
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ccdb2e882262b9bf",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-6a8b1efc643a9039",
+   "site": "indeed",
+   "title": "Chargée de recrutement - marrakech",
+   "company": "best profil",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6a8b1efc643a9039",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-ee079ce17adaac43",
+   "site": "indeed",
+   "title": "Business Development Representative (BDR) - Events, Job Board & Database Sales",
+   "company": "postGrad",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ee079ce17adaac43",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-3ff87fbad3560894",
+   "site": "indeed",
+   "title": "APQP Coordinator",
+   "company": "Lear Corporation",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-10-22",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3ff87fbad3560894",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-5b98590544cf3a49",
+   "site": "indeed",
+   "title": "Supply analyst",
+   "company": "Lear Corporation",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5b98590544cf3a49",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-528d2b66f97a83cc",
+   "site": "indeed",
+   "title": "Senior GenAI Engineer (Azure)",
+   "company": "Luxoft",
+   "location": "Remote, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=528d2b66f97a83cc",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-4c8015a879f5eda0",
+   "site": "indeed",
+   "title": "RESPONSABLE RECRUTEMENT",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4c8015a879f5eda0",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-af528641cb9a7ccd",
+   "site": "indeed",
+   "title": "Advanced Quality Engineer",
+   "company": "Lear Corporation",
+   "location": "Charf-Mghogha, 1, MA",
+   "date_posted": "2026-10-13",
+   "job_url": "https://ma.indeed.com/viewjob?jk=af528641cb9a7ccd",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-37295a3252750767",
+   "site": "indeed",
+   "title": "Laboratory Quality Engineer",
+   "company": "Lear Corporation",
+   "location": "Charf-Mghogha, 1, MA",
+   "date_posted": "2026-10-13",
+   "job_url": "https://ma.indeed.com/viewjob?jk=37295a3252750767",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-9b1f799fefb777a8",
+   "site": "indeed",
+   "title": "Supply Chain Operations Digitalisation Lead",
+   "company": "Lear Corporation",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-07",
+   "job_url": "https://ma.indeed.com/viewjob?jk=9b1f799fefb777a8",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7cfa8e52a2631185",
+   "site": "indeed",
+   "title": "Recruiter",
+   "company": "TE Connectivity",
+   "location": "MA",
+   "date_posted": "2026-10-07",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7cfa8e52a2631185",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-109b3e15a05c7b6c",
+   "site": "indeed",
+   "title": "Digitalization Engineer",
+   "company": "Lear Corporation",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-05",
+   "job_url": "https://ma.indeed.com/viewjob?jk=109b3e15a05c7b6c",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-b416dd3ea64627b1",
+   "site": "indeed",
+   "title": "Solution Architect - Marketing cloud/Data360",
+   "company": "Salesforce",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-05",
+   "job_url": "https://ma.indeed.com/viewjob?jk=b416dd3ea64627b1",
+   "desc_mentions_casablanca": true
+  }
+ ]
+}

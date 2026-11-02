@@ -1,0 +1,3 @@
+python-jobspy==1.1.82
+requests
+beautifulsoup4

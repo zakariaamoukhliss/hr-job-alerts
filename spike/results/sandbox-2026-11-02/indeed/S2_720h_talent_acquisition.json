@@ -1,0 +1,289 @@
+{
+ "label": "S2_720h_talent_acquisition",
+ "source": "indeed",
+ "params": {
+  "search_term": "talent acquisition",
+  "hours_old": 720,
+  "results_wanted": 200
+ },
+ "n_rows": 20,
+ "error": null,
+ "n_requests": 2,
+ "secs": 1.2,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:13:53+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 117609,
+   "secs": 0.75,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "talent acquisition",
+    "where": null,
+    "radius": null,
+    "start_h": "720",
+    "cursor": false
+   },
+   "results": 20,
+   "next_cursor": false
+  },
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:13:54+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 117609,
+   "secs": 0.25,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "talent acquisition",
+    "where": null,
+    "radius": null,
+    "start_h": "720",
+    "cursor": false
+   },
+   "results": 20,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:13:53+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:54+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 2 / 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:54+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 2"
+  },
+  {
+   "ts": "2026-11-02T12:13:54+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-7d43c822f68fb2a8",
+   "site": "indeed",
+   "title": "Business Development Representative",
+   "company": "Infoblox",
+   "location": "MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7d43c822f68fb2a8",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7f0d452657c452ca",
+   "site": "indeed",
+   "title": "Talent Acquisition Internship Program",
+   "company": "Capgemini Engineering",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7f0d452657c452ca",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-a5e32e5ee61ea0f1",
+   "site": "indeed",
+   "title": "Resource & Operations Support",
+   "company": "Expleo Group",
+   "location": "Tangier-Médina, 1, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a5e32e5ee61ea0f1",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-bb85b91ce100cad7",
+   "site": "indeed",
+   "title": "IT Manager",
+   "company": "Marriott International",
+   "location": "Agdal, 3, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=bb85b91ce100cad7",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-30f1227af4bd911f",
+   "site": "indeed",
+   "title": "Talent Acquisition Specialist Anglophone (H/F)",
+   "company": "Intelcia",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=30f1227af4bd911f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-ee079ce17adaac43",
+   "site": "indeed",
+   "title": "Business Development Representative (BDR) - Events, Job Board & Database Sales",
+   "company": "postGrad",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ee079ce17adaac43",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-4483974494ea4645",
+   "site": "indeed",
+   "title": "Tax Consultant",
+   "company": "Talent Mind",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-21",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4483974494ea4645",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-6e00c32e56c56648",
+   "site": "indeed",
+   "title": "Responsable du recrutement TI — Spécialiste en acquisition de talents IT",
+   "company": "insse",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-21",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6e00c32e56c56648",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-0096098878f9f194",
+   "site": "indeed",
+   "title": "Ingénieure ou Ingénieur Full stack - Profil confirmé H/F",
+   "company": "BERGER-LEVRAULT",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=0096098878f9f194",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-443e3fcfd9dc7b6d",
+   "site": "indeed",
+   "title": "Human Resources Manager",
+   "company": "Hilton",
+   "location": "Al Hoceïma, 1, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=443e3fcfd9dc7b6d",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-676358a5b88321bf",
+   "site": "indeed",
+   "title": "Assistant rh – casablanca",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=676358a5b88321bf",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-9aaca59dc15c85e4",
+   "site": "indeed",
+   "title": "Chargé de recrutement (F/H)",
+   "company": "Eaton",
+   "location": "Charf-Mghogha, 1, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=9aaca59dc15c85e4",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-eea8d9ea4ab97183",
+   "site": "indeed",
+   "title": "Growth / SDR – Prospection B2B, Acquisition & Automatisation",
+   "company": "Talio Talent",
+   "location": "Remote, MA",
+   "date_posted": "2026-10-20",
+   "job_url": "https://ma.indeed.com/viewjob?jk=eea8d9ea4ab97183",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-c6b835465697e4d9",
+   "site": "indeed",
+   "title": "Consultants Juniors et Seniors Deals - Transaction Services",
+   "company": "PwC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-16",
+   "job_url": "https://ma.indeed.com/viewjob?jk=c6b835465697e4d9",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-e71b2021b1532205",
+   "site": "indeed",
+   "title": "Pilote d'exploitation H/F",
+   "company": "BERGER-LEVRAULT",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-15",
+   "job_url": "https://ma.indeed.com/viewjob?jk=e71b2021b1532205",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-e5365a3c0dca445f",
+   "site": "indeed",
+   "title": "Stage - Talent Acquisition Specialist",
+   "company": "Leyton",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-14",
+   "job_url": "https://ma.indeed.com/viewjob?jk=e5365a3c0dca445f",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-5ae142f83a89404f",
+   "site": "indeed",
+   "title": "Analyste financier stagiaire",
+   "company": "PwC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-13",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5ae142f83a89404f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-eee7c03f5a885fe5",
+   "site": "indeed",
+   "title": "Human Resources Manager",
+   "company": "RUSHY",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-12",
+   "job_url": "https://ma.indeed.com/viewjob?jk=eee7c03f5a885fe5",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-920eced139bd2a7f",
+   "site": "indeed",
+   "title": "Influencer Marketing Manager (GCC)",
+   "company": "QuadCode",
+   "location": "Remote, MA",
+   "date_posted": "2026-10-07",
+   "job_url": "https://ma.indeed.com/viewjob?jk=920eced139bd2a7f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7cfa8e52a2631185",
+   "site": "indeed",
+   "title": "Recruiter",
+   "company": "TE Connectivity",
+   "location": "MA",
+   "date_posted": "2026-10-07",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7cfa8e52a2631185",
+   "desc_mentions_casablanca": false
+  }
+ ]
+}

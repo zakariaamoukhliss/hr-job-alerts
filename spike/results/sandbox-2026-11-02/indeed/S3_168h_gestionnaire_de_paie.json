@@ -1,0 +1,119 @@
+{
+ "label": "S3_168h_gestionnaire_de_paie",
+ "source": "indeed",
+ "params": {
+  "search_term": "gestionnaire de paie",
+  "hours_old": 168,
+  "results_wanted": 100
+ },
+ "n_rows": 3,
+ "error": null,
+ "n_requests": 2,
+ "secs": 0.7,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:09+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 11956,
+   "secs": 0.48,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "gestionnaire de paie",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 3,
+   "next_cursor": false
+  },
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:09+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 9540,
+   "secs": 0.16,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "gestionnaire de paie",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 2,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:14:09+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:09+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 2 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:10+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 2"
+  },
+  {
+   "ts": "2026-11-02T12:14:10+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-a40615756fe69d53",
+   "site": "indeed",
+   "title": "Responsable administratif, paie et facturation (H/F)",
+   "company": "GTI",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a40615756fe69d53",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-2778bcf1e2a70c22",
+   "site": "indeed",
+   "title": "GESTIONNAIRE DE PAIE",
+   "company": "GAMVIC MAROC",
+   "location": "Agadir Melloul, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=2778bcf1e2a70c22",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-727a138eb84e31fb",
+   "site": "indeed",
+   "title": "Comptable / Gestionnaire de paie (H/F) – Casablanca",
+   "company": "GTI",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=727a138eb84e31fb",
+   "desc_mentions_casablanca": true
+  }
+ ]
+}

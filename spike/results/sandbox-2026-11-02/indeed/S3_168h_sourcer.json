@@ -1,0 +1,59 @@
+{
+ "label": "S3_168h_sourcer",
+ "source": "indeed",
+ "params": {
+  "search_term": "sourcer",
+  "hours_old": 168,
+  "results_wanted": 100
+ },
+ "n_rows": 0,
+ "error": null,
+ "n_requests": 1,
+ "secs": 0.5,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:19+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 68,
+   "secs": 0.46,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "sourcer",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 0,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:14:19+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:19+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:19+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": []
+}

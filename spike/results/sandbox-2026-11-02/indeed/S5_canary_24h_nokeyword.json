@@ -1,0 +1,254 @@
+{
+ "label": "S5_canary_24h_nokeyword",
+ "source": "indeed",
+ "params": {
+  "search_term": null,
+  "hours_old": 24,
+  "results_wanted": 20
+ },
+ "n_rows": 20,
+ "error": null,
+ "n_requests": 1,
+ "secs": 1.2,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:34+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 313335,
+   "secs": 0.66,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": null,
+    "where": null,
+    "radius": null,
+    "start_h": "24",
+    "cursor": false
+   },
+   "results": 100,
+   "next_cursor": true
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:14:34+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:35+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-d18bc457d53120e1",
+   "site": "indeed",
+   "title": "Asesor/a de Atención al Cliente en Español – Servicio Telefónico | Bono de Bienvenida de 1500 DH",
+   "company": "CoManager",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=d18bc457d53120e1",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-baa45a1afb564001",
+   "site": "indeed",
+   "title": "Technicien(ne) d’Atelier Maquettes – EAC Casablanca",
+   "company": "L'Université Mundiapolis",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=baa45a1afb564001",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-f249793fe65b7433",
+   "site": "indeed",
+   "title": "Commercial Sédentaire H/F",
+   "company": "PROMECS GROUPE",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=f249793fe65b7433",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-675441987deb47d0",
+   "site": "indeed",
+   "title": "Conseiller(ère) Clientèle Italophone – Service Client | Marrakech | Prime de Bienvenue de 1 500 DH",
+   "company": "CoManager",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=675441987deb47d0",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-358876bd45072ad7",
+   "site": "indeed",
+   "title": "A korean restaurant in rabat",
+   "company": "eunchong company",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=358876bd45072ad7",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-8424667b60273194",
+   "site": "indeed",
+   "title": "Acheteuse senior",
+   "company": null,
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=8424667b60273194",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-bf3705d60ec5c215",
+   "site": "indeed",
+   "title": "Chef de Projet Marketing - Agroalimentaire",
+   "company": "hotin",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=bf3705d60ec5c215",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-f3c006b10c703cdc",
+   "site": "indeed",
+   "title": "Kundenservice-Mitarbeiter für internationale Reisende – Deutsch & Englisch | Marrakesch | 1500 DH B",
+   "company": "CoManager",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=f3c006b10c703cdc",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a95a864261700a90",
+   "site": "indeed",
+   "title": "Chargé(e) de planification en réception d'appel",
+   "company": "ACCYTIME",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a95a864261700a90",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-ddf5a3ce3a34729b",
+   "site": "indeed",
+   "title": "Gestionnaire d’Entrepôt - Distribution Alimentaire",
+   "company": "KWIKS FRC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ddf5a3ce3a34729b",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-0c9571a470571d67",
+   "site": "indeed",
+   "title": "Media Buyer - Retail/Grande Distribution/E commerce à Kénitra",
+   "company": "KWIKS FRC",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=0c9571a470571d67",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-9182eee66bf6b15a",
+   "site": "indeed",
+   "title": "Commercial Expert en Immobilier à Bouznika",
+   "company": "KWIKS FRC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=9182eee66bf6b15a",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a42d68bb9d0b4c8c",
+   "site": "indeed",
+   "title": "Commercial Expert en Immobilier / Real Estate Sales Advisor à Casablanca",
+   "company": "KWIKS FRC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a42d68bb9d0b4c8c",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-d2dd594bfbe5d104",
+   "site": "indeed",
+   "title": "Commercial B2B en édition de livres/programmes scolaires",
+   "company": "KWIKS FRC",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=d2dd594bfbe5d104",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7fc4a1c71db571d2",
+   "site": "indeed",
+   "title": "Responsable QHSE expert en Aquaculture",
+   "company": "KWIKS FRC",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7fc4a1c71db571d2",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-68db265d75d4c62a",
+   "site": "indeed",
+   "title": "Responsable QHSE expert en Aquaculture à Kénitra",
+   "company": "KWIKS FRC",
+   "location": "Tan Tan, 10, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=68db265d75d4c62a",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-ada7237421b25629",
+   "site": "indeed",
+   "title": "Opérateurs à Mohammadia - Logistique - Intérim",
+   "company": "AVANTA MAROC",
+   "location": "6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ada7237421b25629",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-5d8ff5e83a570086",
+   "site": "indeed",
+   "title": "Agent de Saisie Administratif Polyvalent à Kénitra",
+   "company": "KWIKS FRC",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5d8ff5e83a570086",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-cbce7746b0feae3f",
+   "site": "indeed",
+   "title": "Responsable Qualité & Assurance Qualité en Aquaculture/Produits de la mer",
+   "company": "KWIKS FRC",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=cbce7746b0feae3f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-6eafee7836240c64",
+   "site": "indeed",
+   "title": "Assistance de direction",
+   "company": "florabotanica",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6eafee7836240c64",
+   "desc_mentions_casablanca": false
+  }
+ ]
+}

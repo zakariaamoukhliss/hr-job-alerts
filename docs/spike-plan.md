@@ -1,6 +1,6 @@
 # Phase 0 spike plan (revision 2)
 
-**Status: revised after your answers (Morocco-wide, broad HR family, Railway host, all three sources accepted). Waiting for your approval. No search or request has been made to any job board, and no production code exists.**
+**Status: approved by the user on 2026-11-02 and partly run. Indeed is done, LinkedIn stopped at a 429 from the sandbox IP, Rekrute and the Railway run are pending the user. Results are in `docs/spike.md`.**
 
 The spike produces findings only, in `docs/spike.md`. Probe scripts are throwaway, live in `spike/`, and nothing imports them.
 

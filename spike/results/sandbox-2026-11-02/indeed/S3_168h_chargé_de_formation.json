@@ -1,0 +1,1054 @@
+{
+ "label": "S3_168h_chargé_de_formation",
+ "source": "indeed",
+ "params": {
+  "search_term": "chargé de formation",
+  "hours_old": 168,
+  "results_wanted": 100
+ },
+ "n_rows": 100,
+ "error": null,
+ "n_requests": 1,
+ "secs": 1.3,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:14+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 423307,
+   "secs": 0.65,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "chargé de formation",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 100,
+   "next_cursor": true
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:14:14+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:15+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-7fc4a1c71db571d2",
+   "site": "indeed",
+   "title": "Responsable QHSE expert en Aquaculture",
+   "company": "KWIKS FRC",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7fc4a1c71db571d2",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-68db265d75d4c62a",
+   "site": "indeed",
+   "title": "Responsable QHSE expert en Aquaculture à Kénitra",
+   "company": "KWIKS FRC",
+   "location": "Tan Tan, 10, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=68db265d75d4c62a",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-b321acf21728c847",
+   "site": "indeed",
+   "title": "Conseiller(ère) Clientèle Francophone – Énergie, Télécommunications & Support Technique",
+   "company": "CoManager",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=b321acf21728c847",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7f4c30d925e65548",
+   "site": "indeed",
+   "title": "Téléconseiller(ère) Francophone – Gestion des Sinistres & Assistance Automobile | Week-end OFF",
+   "company": "CoManager",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7f4c30d925e65548",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-d8653d28b2671ed6",
+   "site": "indeed",
+   "title": "Chef chantier",
+   "company": "HR skills ",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=d8653d28b2671ed6",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-5edee61e4af98740",
+   "site": "indeed",
+   "title": "Manager Commercial Francophone – CDI Rabat (jusqu'à 18 000 MAD)",
+   "company": "The Smart Experience",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5edee61e4af98740",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7d37a59d94cf64bc",
+   "site": "indeed",
+   "title": "Recrutement – conseiller assurance(kenitra)",
+   "company": "2CA Business",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7d37a59d94cf64bc",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-8d04b2c6f2cdbb85",
+   "site": "indeed",
+   "title": "COMPTABLE CONFIRMÉE",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=8d04b2c6f2cdbb85",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-db2f007329d883fb",
+   "site": "indeed",
+   "title": "Comptable Confirmé (H/F)",
+   "company": "Neomedis",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=db2f007329d883fb",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-88b0c40c6924ebe8",
+   "site": "indeed",
+   "title": "Customer Service Representative Bilingue Français/Anglais (H/F)",
+   "company": "INH",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=88b0c40c6924ebe8",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-62a29a1e37ac4092",
+   "site": "indeed",
+   "title": "TÉLÉOPÉRATEUR(TRICE) COMMERCIAL(E)",
+   "company": "EMMAP",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=62a29a1e37ac4092",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-0b73a8f62ac459d2",
+   "site": "indeed",
+   "title": "HR AFFAIRS SPECIALIST (CHARGÉ(E) DES AFFAIRES RH) – Kénitra",
+   "company": null,
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=0b73a8f62ac459d2",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-4bf23aedd3ce0a47",
+   "site": "indeed",
+   "title": "CHARGÉE DE DÉVELOPPEMENT COMMERCIAL ET PROSPECTION",
+   "company": "Aria",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4bf23aedd3ce0a47",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-dce7b94bacdd8faf",
+   "site": "indeed",
+   "title": "Responsable back judiciaire",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=dce7b94bacdd8faf",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-fbe5494ce9dae317",
+   "site": "indeed",
+   "title": "primes déplafonnées, transport assuré…",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=fbe5494ce9dae317",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-62275da41f54088e",
+   "site": "indeed",
+   "title": "COMMERCIAL(E) DE SHOWROOM",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=62275da41f54088e",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-ae57428a00c045b1",
+   "site": "indeed",
+   "title": "Stage Réception – Accueil & Service",
+   "company": null,
+   "location": "Fes-Medina, 3, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ae57428a00c045b1",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-55e8c8f5651ddedc",
+   "site": "indeed",
+   "title": "RECRUTEMENT – CHARGÉ(E)S DE CLIENTÈLE EN ASSURANCE",
+   "company": null,
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=55e8c8f5651ddedc",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-91be768bf233999b",
+   "site": "indeed",
+   "title": "Chargé de Suivi Dossiers d’Assurances (H/F)",
+   "company": "BANK AL-MAGHREB",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=91be768bf233999b",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-ae1fc3cabd2d1afb",
+   "site": "indeed",
+   "title": "Finashore recherche des chargés clientèle expérimentés dans le secteur bancaire Bac+2 et Bac+3",
+   "company": "FINASHORE",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-31",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ae1fc3cabd2d1afb",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-4b979087a77665ac",
+   "site": "indeed",
+   "title": "Agent(e) Commercial(e)",
+   "company": null,
+   "location": "Hay-Hassani, 6, MA",
+   "date_posted": "2026-10-31",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4b979087a77665ac",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-1878678c973541b4",
+   "site": "indeed",
+   "title": "Chef d’atelier chaudronnerie / mécanique (H/F)",
+   "company": "GV INDUSTRIE",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-10-31",
+   "job_url": "https://ma.indeed.com/viewjob?jk=1878678c973541b4",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-02c7dc03bd201fb8",
+   "site": "indeed",
+   "title": "Accounting Manager (H/F)",
+   "company": "Les Conserveries Marocaines DOHA",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=02c7dc03bd201fb8",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-d586ca588a18e1f7",
+   "site": "indeed",
+   "title": "Comptable Senior",
+   "company": "CAB ASSISTANCE",
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=d586ca588a18e1f7",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-bf78929ea55ba5e0",
+   "site": "indeed",
+   "title": "Chargé(e) de Recrutement - Retail",
+   "company": "CFG Bank",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=bf78929ea55ba5e0",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-1564cf596a77a58d",
+   "site": "indeed",
+   "title": "Secrétaire d’accueil en cabinet dentaire (H/F)",
+   "company": "Maroc recrute",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=1564cf596a77a58d",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-f5fa27c1cc2ac073",
+   "site": "indeed",
+   "title": "Assistante administrative et dessinatrice",
+   "company": null,
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=f5fa27c1cc2ac073",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-36f987faaedc343d",
+   "site": "indeed",
+   "title": "CDI | Casablanca Centre-ville | 4 500 DH net + Primes |",
+   "company": "OPTILINK CENTER",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=36f987faaedc343d",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-5e96214639ffd23b",
+   "site": "indeed",
+   "title": "Chargé(e) de Clientèle en Réception Commerciale – CENTRE VILLE (6000DHS+PRIMES)",
+   "company": "OPTILINK CENTER",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5e96214639ffd23b",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-8757ea6de34f6497",
+   "site": "indeed",
+   "title": "CHARGÉS DE CLIENTÈLE MULTILINGUES(le français anglais/ Français/ l'allemand) SAV CDI",
+   "company": "OPTILINK CENTER",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=8757ea6de34f6497",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a2048a25bb29c0c5",
+   "site": "indeed",
+   "title": "CDI | AGADIR | CHARGÉ(E) DE CLIENTÈLE FRANCOPHONE | RÉCEPTION D’APPELS | DISPONIBILITÉ IMMÉDIATE",
+   "company": "OPTILINK CENTER",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a2048a25bb29c0c5",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-e2b22a260413b375",
+   "site": "indeed",
+   "title": "RECRUTEMENT – RÉCEPTIONNISTE HÔTEL (H/F)",
+   "company": null,
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=e2b22a260413b375",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a0892c66333a8183",
+   "site": "indeed",
+   "title": "Secrétaire Administrative – Chargée des Appels d’Offres",
+   "company": "ARCADE EQUIPEMENT",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a0892c66333a8183",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-6d752516a363dc8b",
+   "site": "indeed",
+   "title": "Chargé(e) de Formation et Ingénierie Pédagogique (H/F)",
+   "company": "TARGETUP CONSULTING",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6d752516a363dc8b",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-142da09d0e9790f3",
+   "site": "indeed",
+   "title": "CHEF DE PROJET TECHNICO-FONCTIONNEL SAP S/4HANA",
+   "company": "Winxo",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=142da09d0e9790f3",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-0d6bc3ba4a559785",
+   "site": "indeed",
+   "title": "Chargé(e) d'Appels d'Offres - Backoffice (H/F)",
+   "company": "TARGETUP CONSULTING",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=0d6bc3ba4a559785",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a3a0a6cc40ff90ce",
+   "site": "indeed",
+   "title": "Conseiller Client (H/F)",
+   "company": "Intelcia",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a3a0a6cc40ff90ce",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-64c6cee4abeecf39",
+   "site": "indeed",
+   "title": "Directeur Magasin (grande surface)",
+   "company": "TalentMind",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=64c6cee4abeecf39",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-665d1d85e03e2f13",
+   "site": "indeed",
+   "title": "Chargé E-commerce H/F",
+   "company": "Nao Media",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=665d1d85e03e2f13",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-26f73c35d732b5a0",
+   "site": "indeed",
+   "title": "Secrétaire / Assistante administrative et commerciale (H/F) – Marrakech",
+   "company": "Digix",
+   "location": "Menara, 7, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=26f73c35d732b5a0",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-3039886c09058106",
+   "site": "indeed",
+   "title": "Foundever recrute des conseillers clients en assistance technique mobile (Messaging)",
+   "company": "Foundever",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3039886c09058106",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-2285802e9e8f2d73",
+   "site": "indeed",
+   "title": "Technicien courant faible (Détection Incendie)",
+   "company": "EmiTech",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=2285802e9e8f2d73",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-9a662d77b65b7deb",
+   "site": "indeed",
+   "title": "CHARGÉ(E) D’ACHATS",
+   "company": "Bena Ice",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=9a662d77b65b7deb",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-50a33ce53d5e6ee7",
+   "site": "indeed",
+   "title": "Casa : Conseillers commerciaux assurance (leads qualifiés), primes déplafonnées, transport...",
+   "company": "ASSURANCES DE L'ADOUR",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=50a33ce53d5e6ee7",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-23f91c4179f0f8f2",
+   "site": "indeed",
+   "title": "Conseillers commerciaux assurance francophone (leads qualifiés), primes déplafonnées, transport...",
+   "company": "Onvousassure.com",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=23f91c4179f0f8f2",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-79c1324382061477",
+   "site": "indeed",
+   "title": "Débutant(e) accepté(e) – formation + CDI dès la première semaine | TELEACTIS Agadir",
+   "company": "TELEACTIS",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=79c1324382061477",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-336baee66626b6d5",
+   "site": "indeed",
+   "title": "Chargé(e) d'Expédition",
+   "company": "Bena Ice",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=336baee66626b6d5",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-5f49e1d35d704daa",
+   "site": "indeed",
+   "title": "Responsable commercial en charge de la prescription",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5f49e1d35d704daa",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-84fbef9ad385d42d",
+   "site": "indeed",
+   "title": "DESSINATEUR BUREAU D’ÉTUDES (H/F)",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=84fbef9ad385d42d",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-bfae3330eabb1c44",
+   "site": "indeed",
+   "title": "Technicienne en Gros Œuvre – Chargée des Soumissions aux Marchés Publics (F)",
+   "company": "VIA ATD",
+   "location": "Meknès, 3, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=bfae3330eabb1c44",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-1d63c1f42a0bef64",
+   "site": "indeed",
+   "title": "Salary Accountant/ Chargé(e) de paie",
+   "company": "JYSK",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=1d63c1f42a0bef64",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-2ca2636528de1abb",
+   "site": "indeed",
+   "title": "Chef de Projet IT",
+   "company": "BNP Paribas",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=2ca2636528de1abb",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-09e6f668bb70f718",
+   "site": "indeed",
+   "title": "conseiller en assurance emprunteur (H//F)",
+   "company": "2I Courtage",
+   "location": "6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=09e6f668bb70f718",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-9f7fe30fe0363fca",
+   "site": "indeed",
+   "title": "CHARGE ADMINISTRATION RH",
+   "company": "PARTENAIRE",
+   "location": "Bouskoura, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=9f7fe30fe0363fca",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-edd4c19c718ce031",
+   "site": "indeed",
+   "title": "Ingénieur Études FTTH",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=edd4c19c718ce031",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-3287d07633c054bb",
+   "site": "indeed",
+   "title": "OFFRE D’EMPLOI – CHARGÉ(E) DE CLIENTÈLE",
+   "company": "BILYSTAYS",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3287d07633c054bb",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-de219bfe05bd4f47",
+   "site": "indeed",
+   "title": "Technicien Production (H/F)",
+   "company": "Les Conserveries Marocaines DOHA",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=de219bfe05bd4f47",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-22296226448e5234",
+   "site": "indeed",
+   "title": "Comptable Confirmé",
+   "company": "CAB ASSISTANCE",
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=22296226448e5234",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-57457c4eb9bd0aa3",
+   "site": "indeed",
+   "title": "Chargé(e) d'affaires B2B – parcours vers Manager",
+   "company": "MD CALL CENTER",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=57457c4eb9bd0aa3",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-bb7eb4ce0e5ea743",
+   "site": "indeed",
+   "title": "Conseiller Commercial (H/F)",
+   "company": "Intelcia",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=bb7eb4ce0e5ea743",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-76806d67956432de",
+   "site": "indeed",
+   "title": "Assistante de Direction – Casablanca",
+   "company": "sipromed",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=76806d67956432de",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-195197e4fee8ce3c",
+   "site": "indeed",
+   "title": "Téléconseiller santé : jusqu'à 6 000 MAD + primes, débutant(e) bienvenu(e) à Agadir",
+   "company": "TELEACTIS",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=195197e4fee8ce3c",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-4ec7719343b62006",
+   "site": "indeed",
+   "title": "Assistant(e) Administratif RH (H/F) – Stage 2 mois rémunéré – Français courant exigé",
+   "company": "Onvousassure.com",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4ec7719343b62006",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-ba9b44818c13a335",
+   "site": "indeed",
+   "title": "Chargé(e) de Documentation Maritime & Suivi des Expéditions (Export)",
+   "company": "TOHIRE TRADING MOROCCO",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ba9b44818c13a335",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-5c518e44bdb70f59",
+   "site": "indeed",
+   "title": "B2B Sales & Call Center Intern (junior Marketer)",
+   "company": "inToura Technologies",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5c518e44bdb70f59",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-368edffdbdf432be",
+   "site": "indeed",
+   "title": "Conducteur de Travaux Caténaires 1 1",
+   "company": "Colas Rail",
+   "location": "Skhirate, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=368edffdbdf432be",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-eb5c345a99328c45",
+   "site": "indeed",
+   "title": "Conducteur de Travaux GC",
+   "company": "Colas Rail",
+   "location": "6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=eb5c345a99328c45",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-20d60dff28520339",
+   "site": "indeed",
+   "title": "Chargé RH",
+   "company": "AXA",
+   "location": "Assoukhour Assawda, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=20d60dff28520339",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-295d179e5806ac17",
+   "site": "indeed",
+   "title": "Formateur NL (H/F)",
+   "company": "Intelcia",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=295d179e5806ac17",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-90f5271a565c735d",
+   "site": "indeed",
+   "title": "Formateur bilingue français/anglais – Assurance (H/F) | Casablanca",
+   "company": "Allianz Services Maroc",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=90f5271a565c735d",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-66eeeaa9f4152139",
+   "site": "indeed",
+   "title": "Dessinateur(trice) AutoCAD – Rayonnage industriel",
+   "company": "INTERVARIA GROUPE",
+   "location": "Ain-Chock, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=66eeeaa9f4152139",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-b62c8df188e5150d",
+   "site": "indeed",
+   "title": "Team leader support multi-produit",
+   "company": "Biben ADB",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=b62c8df188e5150d",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-6b17fe81cb1912a4",
+   "site": "indeed",
+   "title": "TECHNICIENNE EN INFORMATIQUE",
+   "company": "CENTRE MAISON PARAMED",
+   "location": "Salé, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6b17fe81cb1912a4",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-0b14c8d09b12f1bf",
+   "site": "indeed",
+   "title": "Chargé(e) des ressources humaines",
+   "company": "RUSHY",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=0b14c8d09b12f1bf",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-e8a9fc23a3411238",
+   "site": "indeed",
+   "title": "Chargé de clientèle",
+   "company": "Telus CRC MAROC",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=e8a9fc23a3411238",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-f491cf9d9536c4ca",
+   "site": "indeed",
+   "title": "Responsable Export",
+   "company": "MPM Groupe",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=f491cf9d9536c4ca",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-8434978a06e641bc",
+   "site": "indeed",
+   "title": "Chargé de facturation et finance junior",
+   "company": "RUSHY",
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=8434978a06e641bc",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a870d8659f2d30ab",
+   "site": "indeed",
+   "title": "Chargé(e) de Clientèle - Poste Télétravail à Temps Plein",
+   "company": "EdPulse",
+   "location": "Remote, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a870d8659f2d30ab",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-cdd85d20179d6984",
+   "site": "indeed",
+   "title": "Chargé(e) de comptes - Télétravail à 100%",
+   "company": "EdPulse",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=cdd85d20179d6984",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-fd6850ca1a2801fb",
+   "site": "indeed",
+   "title": "Chargé(e) de comptes - Poste Télétravail à Temps Plein",
+   "company": "EdPulse",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=fd6850ca1a2801fb",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-fecb13aeb6a5c071",
+   "site": "indeed",
+   "title": "Chargée d’accueil et de réception",
+   "company": null,
+   "location": "Safi, 7, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=fecb13aeb6a5c071",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-001c20319bdef289",
+   "site": "indeed",
+   "title": "Concierge",
+   "company": "Marriott International",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=001c20319bdef289",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-10b3b3e10dc08b25",
+   "site": "indeed",
+   "title": "Chargé(e) de clientèle B2B/B2C – Prospection & Développement Commercial - Rabat, Salé et Kénitra",
+   "company": "CoManagers",
+   "location": "4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=10b3b3e10dc08b25",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-52d3927865119f95",
+   "site": "indeed",
+   "title": "Chargé(e) de clientèle bilingues français/anglais -Meknès",
+   "company": "CoManagers",
+   "location": "Meknès, 3, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=52d3927865119f95",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-5ac21201b56d86c7",
+   "site": "indeed",
+   "title": "Chargé(e) de clientèle commercial – primes déplafonnées",
+   "company": "CoManagers",
+   "location": "Fès, 3, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5ac21201b56d86c7",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-be54b7555d8873a6",
+   "site": "indeed",
+   "title": "Chargé(e) de clientèle Francophone et Bilingue FR-EN – Agadir",
+   "company": "CoManagers",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=be54b7555d8873a6",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-5b1404fa15654dae",
+   "site": "indeed",
+   "title": "Chargé(e) de clientèle Francophone – Télévente & Prospection | Agadir | Week-end OFF",
+   "company": "CoManagers",
+   "location": "Agadir, 9, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5b1404fa15654dae",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-e216c02bf80d1f72",
+   "site": "indeed",
+   "title": "CONSEILLER_E RELATION CLIENT GERMANOPHONE F/H",
+   "company": "Konecta Marina",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=e216c02bf80d1f72",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7f5ab836f2f894a4",
+   "site": "indeed",
+   "title": "Conseiller(ère) Clientèle Francophone – Gestion des Sinistres & Assistance Automobile | Week-end OFF",
+   "company": "CoManagers",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7f5ab836f2f894a4",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-7b29cd131d3b634f",
+   "site": "indeed",
+   "title": "Responsable développement technico-commercial",
+   "company": "Talencia",
+   "location": "Kénitra, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=7b29cd131d3b634f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-5107cb5a80459575",
+   "site": "indeed",
+   "title": "Offre d’emploi : Comptable confirmé(e) – Mohammedia",
+   "company": "Newton International School",
+   "location": "6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5107cb5a80459575",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-29a16de52debb31b",
+   "site": "indeed",
+   "title": "Chef de Projet Marketing (H/F)",
+   "company": "hotin",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=29a16de52debb31b",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-b19321a8ce9f87e7",
+   "site": "indeed",
+   "title": "Key account manager et social media associate",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=b19321a8ce9f87e7",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-17fe82b17c39cc4f",
+   "site": "indeed",
+   "title": "Recrutement – chargÉ(e)s de clientÈle en assurance",
+   "company": "Assurance AICH",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=17fe82b17c39cc4f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-aaab003aa76baada",
+   "site": "indeed",
+   "title": "Charge de compte - casablanca",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=aaab003aa76baada",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-4689fdc21299f087",
+   "site": "indeed",
+   "title": "Chargée qualité en agroalimentaire",
+   "company": "Groupe Agroalimentaire",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4689fdc21299f087",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-5ec01283070c7359",
+   "site": "indeed",
+   "title": "Cadre comptable",
+   "company": "RHS EMPLOI",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=5ec01283070c7359",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-3455e74489785349",
+   "site": "indeed",
+   "title": "QA Automation Engineer Senior",
+   "company": "ALTEN",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3455e74489785349",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-c92481ec15d6297f",
+   "site": "indeed",
+   "title": "Chef de projet",
+   "company": "Orange Business",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=c92481ec15d6297f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-260d652b09c1d593",
+   "site": "indeed",
+   "title": "Product Documentation and Training Engineer (Networking & VoIP)",
+   "company": "Grandstream Networks",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-26",
+   "job_url": "https://ma.indeed.com/viewjob?jk=260d652b09c1d593",
+   "desc_mentions_casablanca": true
+  }
+ ]
+}

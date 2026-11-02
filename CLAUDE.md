@@ -21,7 +21,8 @@ Personal job-search tool for one user. It polls job boards several times a day f
 
 ## Guardrails
 - Secrets (Telegram token and chat id, anything else) in `.env` locally and in Railway variables, never committed, never pasted in chat. `.env.example` lists the names.
-- Respect robots.txt and terms. Rate-limit with delays and retries, and stay small. On 401/403/429, stop that source for the run; do not hammer.
+- Respect robots.txt and terms by default. A source whose robots.txt disallows our access runs only under a per-source override that the user has logged in decisions.md with the exact robots lines. Overrides on record: Indeed (apis host) and LinkedIn (guest endpoint). Claude does not fetch Rekrute's `/offres.html` itself, because that robots.txt names Claude's agents; the user runs Rekrute probes.
+- Rate-limit with delays and retries, and stay small. On 401/403/429, stop that source for the run; do not hammer.
 - Store only what is needed.
 - Pin `python-jobspy==1.1.82`. Changing the pin needs a row in decisions.md.
 - `--seed` fills the DB silently, with no alerts. It is also how a source added later is introduced, so a new source never floods the phone with old postings.
@@ -33,7 +34,7 @@ Personal job-search tool for one user. It polls job boards several times a day f
 ## Phase gates (stop for user approval at each)
 0 Spike (findings only, in `docs/spike.md`; throwaway probes live in `spike/`, nothing imports them, no pipeline code) -> 1 Skeleton, SQLite, one source, the Telegram notifier, silent seeding -> 2 The other two sources and cross-source dedupe -> 3 Scheduling on the chosen host, health checks, runbook.
 
-**Current: Phase 0. The spike plan was revised after the user's answers (Morocco-wide, broad HR, Railway) and is waiting for approval (`docs/spike-plan.md`). No searches run, no production code. Do not write production code before the spike is approved.**
+**Current: Phase 0, spike run. Indeed is measured (all HTTP 200). LinkedIn stopped at a 429 from the sandbox IP. Rekrute (run by the user) and the Railway-IP run (S12) are pending. Findings in `docs/spike.md`. No production code; do not write any before the spike is approved.**
 
 ## Layout (target, created from Phase 1)
 `config/` (search, sources, schedule, notify yaml) · `src/<package>/{sources,pipeline,storage,notify}` · `tests/fixtures` (trimmed saved records, no emails, no descriptions) · `data/` (gitignored locally; on Railway the SQLite file and snapshots live on a mounted volume) · `docs/` · `spike/` (throwaway)

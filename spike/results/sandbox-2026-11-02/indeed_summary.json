@@ -1,0 +1,92 @@
+{
+ "source": "indeed",
+ "caps": {
+  "indeed": 60,
+  "linkedin": 30
+ },
+ "request_count": 34,
+ "stopped": null,
+ "blocked": null,
+ "queries": {
+  "S1_24h_noloc": {
+   "n_rows": 5,
+   "n_requests": 2,
+   "error": null
+  },
+  "S1_24h_loc": {
+   "n_rows": 5,
+   "n_requests": 2,
+   "error": null
+  },
+  "S1_168h": {
+   "n_rows": 74,
+   "n_requests": 2,
+   "error": null
+  },
+  "S1_720h": {
+   "n_rows": 300,
+   "n_requests": 3,
+   "error": null
+  },
+  "S2_720h_recruteur": {
+   "n_rows": 113,
+   "n_requests": 5,
+   "error": null
+  },
+  "S2_720h_recruiter": {
+   "n_rows": 17,
+   "n_requests": 2,
+   "error": null
+  },
+  "S2_720h_talent_acquisition": {
+   "n_rows": 20,
+   "n_requests": 2,
+   "error": null
+  },
+  "S2_720h_chargé_de_recrutement": {
+   "n_rows": 200,
+   "n_requests": 2,
+   "error": null
+  },
+  "S3_168h_assistant_RH": {
+   "n_rows": 20,
+   "n_requests": 2,
+   "error": null
+  },
+  "S3_168h_gestionnaire_de_paie": {
+   "n_rows": 3,
+   "n_requests": 2,
+   "error": null
+  },
+  "S3_168h_chargé_de_formation": {
+   "n_rows": 100,
+   "n_requests": 1,
+   "error": null
+  },
+  "S3_168h_sourcer": {
+   "n_rows": 0,
+   "n_requests": 1,
+   "error": null
+  },
+  "S3_168h_HR_business_partner": {
+   "n_rows": 1,
+   "n_requests": 2,
+   "error": null
+  },
+  "S4_168h_OR_all": {
+   "n_rows": 105,
+   "n_requests": 3,
+   "error": null
+  },
+  "S5_canary_24h_nokeyword": {
+   "n_rows": 20,
+   "n_requests": 1,
+   "error": null
+  },
+  "S5_canary_168h_OR_core": {
+   "n_rows": 41,
+   "n_requests": 2,
+   "error": null
+  }
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "label": "S6_24h_ressources_humaines",
+ "source": "linkedin",
+ "params": {
+  "search_term": "ressources humaines",
+  "hours_old": 24,
+  "results_wanted": 30,
+  "location": "Morocco"
+ },
+ "n_rows": 17,
+ "error": null,
+ "n_requests": 3,
+ "secs": 12.2,
+ "requests": [
+  {
+   "src": "linkedin",
+   "ts": "2026-11-02T12:15:32+00:00",
+   "method": "GET",
+   "host": "www.linkedin.com",
+   "path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+   "status": 200,
+   "bytes": 30624,
+   "secs": 0.79,
+   "server": "cloudflare",
+   "ctype": "text/html; charset=utf-8",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "keywords": "ressources humaines",
+    "location": "Morocco",
+    "f_TPR": "r86400",
+    "start": "0",
+    "distance": "50"
+   },
+   "cards": 10
+  },
+  {
+   "src": "linkedin",
+   "ts": "2026-11-02T12:15:39+00:00",
+   "method": "GET",
+   "host": "www.linkedin.com",
+   "path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+   "status": 200,
+   "bytes": 21865,
+   "secs": 0.31,
+   "server": "cloudflare",
+   "ctype": "text/html; charset=utf-8",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "keywords": "ressources humaines",
+    "location": "Morocco",
+    "f_TPR": "r86400",
+    "start": "10",
+    "distance": "50"
+   },
+   "cards": 7
+  },
+  {
+   "src": "linkedin",
+   "ts": "2026-11-02T12:15:44+00:00",
+   "method": "GET",
+   "host": "www.linkedin.com",
+   "path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+   "status": 429,
+   "bytes": 24633,
+   "secs": 0.17,
+   "server": "cloudflare",
+   "ctype": "text/html",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "keywords": "ressources humaines",
+    "location": "Morocco",
+    "f_TPR": "r86400",
+    "start": "27",
+    "distance": "50"
+   },
+   "body_head": "<html><head>\n    <meta http-equiv=\"refresh\" content=\"1;url=https://www.linkedin.com\" />\n    <script type=\"text/javascript\">\nvar _0x26bb58=_0x3a5d;function _0x2511(){var _0x2338e3=['__proto__','http:',"
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:15:32+00:00",
+   "logger": "JobSpy:LinkedIn",
+   "level": "INFO",
+   "msg": "search page: 1 / 3"
+  },
+  {
+   "ts": "2026-11-02T12:15:39+00:00",
+   "logger": "JobSpy:LinkedIn",
+   "level": "INFO",
+   "msg": "search page: 2 / 3"
+  },
+  {
+   "ts": "2026-11-02T12:15:44+00:00",
+   "logger": "JobSpy:LinkedIn",
+   "level": "INFO",
+   "msg": "search page: 3 / 3"
+  },
+  {
+   "ts": "2026-11-02T12:15:44+00:00",
+   "logger": "JobSpy:LinkedIn",
+   "level": "ERROR",
+   "msg": "429 Response - Blocked by LinkedIn for too many requests"
+  }
+ ],
+ "rows": [
+  {
+   "id": "li-4484336163",
+   "site": "linkedin",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4484336163"
+  },
+  {
+   "id": "li-4485431735",
+   "site": "linkedin",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4485431735"
+  },
+  {
+   "id": "li-4486143610",
+   "site": "linkedin",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4486143610"
+  },
+  {
+   "id": "li-4486142888",
+   "site": "linkedin",
+   "title": "Chef de Département Gestion Administrative RH (F/H)",
+   "company": "Maroc Assistance Internationale",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4486142888"
+  },
+  {
+   "id": "li-4486153419",
+   "site": "linkedin",
+   "title": "Chargé de paie confirmé (F/H)",
+   "company": "Concentrix",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4486153419"
+  },
+  {
+   "id": "li-4484364152",
+   "site": "linkedin",
+   "title": "Payroll Expert | France",
+   "company": "Deel",
+   "location": "",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4484364152"
+  },
+  {
+   "id": "li-4486158390",
+   "site": "linkedin",
+   "title": "Responsable Paie Française | Rabat",
+   "company": "Catamania",
+   "location": "Prefecture of Casablanca, Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4486158390"
+  },
+  {
+   "id": "li-4484361200",
+   "site": "linkedin",
+   "title": "Payroll Implementation Manager | France",
+   "company": "Deel",
+   "location": "",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4484361200"
+  },
+  {
+   "id": "li-4485480016",
+   "site": "linkedin",
+   "title": "Responsable administratif, paie et facturation (H/F)",
+   "company": "Maroc Emploi",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4485480016"
+  },
+  {
+   "id": "li-4485426192",
+   "site": "linkedin",
+   "title": "FSE Rabat : Concours de Recrutement d'un Administrateur 2ème grade en Management et Gouvernance",
+   "company": "Khedmalink.ma",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4485426192"
+  },
+  {
+   "id": "li-4486108873",
+   "site": "linkedin",
+   "title": "Morocco Online Language School Franchise Partnership",
+   "company": "Lingua Learn Franchise Group",
+   "location": "",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4486108873"
+  },
+  {
+   "id": "li-4485462950",
+   "site": "linkedin",
+   "title": "Local Occupational Health, Safety & Wellbeing Officer",
+   "company": "Allianz Services",
+   "location": "",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4485462950"
+  },
+  {
+   "id": "li-4485462292",
+   "site": "linkedin",
+   "title": "Concours ENS Fès 2026 : Recrutement d'un Technicien 3ème Grade en Gestion des Entreprises",
+   "company": "Khedmalink.ma",
+   "location": "arrondissement de Fès-Médina, Fès-Meknès, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4485462292"
+  },
+  {
+   "id": "li-4485459833",
+   "site": "linkedin",
+   "title": "Directeur de Restaurant (H/F) – Restauration Rapide – Maroc",
+   "company": "Vocation & Talents",
+   "location": "Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4485459833"
+  },
+  {
+   "id": "li-4481348965",
+   "site": "linkedin",
+   "title": "Team leader anglophone",
+   "company": "INTELCIA",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4481348965"
+  },
+  {
+   "id": "li-4484316890",
+   "site": "linkedin",
+   "title": "Store Manager / Responsable Magasin",
+   "company": "JYSK",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4484316890"
+  },
+  {
+   "id": "li-4472474384",
+   "site": "linkedin",
+   "title": "Administrative Assistant & Growth Operations Intern Role",
+   "company": "Refram",
+   "location": "",
+   "date_posted": null,
+   "job_url": "https://www.linkedin.com/jobs/view/4472474384"
+  }
+ ]
+}

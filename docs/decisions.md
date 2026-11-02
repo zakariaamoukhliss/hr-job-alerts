@@ -81,6 +81,47 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 2026-11-02 | Verified | `description` is `None` on LinkedIn unless `linkedin_fetch_description=True` (one extra request per job). | Keep it `False`: cheaper, less blocking, and nothing personal arrives. |
 | 2026-11-02 | Carried | From job-radar's recon (2026-09-30, not re-verified): Rekrute's robots.txt disallows `/offres.html` only for named AI and Bing bots, our own user agent is not covered; its terms forbid extracting its database. Indeed's robots.txt disallows `/viewjob` and `/rc/`. | Input to OPEN 3. The spike re-reads the three robots.txt files first. |
 
+## S0: robots.txt as read on 2026-11-02, and what the user decided
+
+| Date | Status | Decision / finding | Why it matters |
+|---|---|---|---|
+| 2026-11-02 | Verified | `www.rekrute.com/robots.txt`: no `User-agent: *` group and no crawl-delay. Named groups (Bingbot, BingPreview, OAI-SearchBot, ChatGPT-User, GPTBot, Claude-SearchBot, Claude-User, ClaudeBot, PerplexityBot, MistralAI-User) get `Allow: /` plus `Disallow: /offres.html` and `/fr/offres.html`. Many SEO bots and `libwww` are blocked outright. Our own user agent is not named. | No rule applies to a custom user agent, but the file names Claude's agents on exactly the listing path we need. |
+| 2026-11-02 | Verified | `ma.indeed.com/robots.txt`, group `User-agent: *`: `Allow: /`, with `/graphql`, `/job/`, `/rc/` and `/viewjob` disallowed. `apis.indeed.com/robots.txt` (the host JobSpy actually calls): `User-agent: *` then `Disallow: /`. | The JobSpy Indeed path is disallowed for generic agents on the host it uses. |
+| 2026-11-02 | Verified | `www.linkedin.com/robots.txt`, group `User-agent: *`: `Disallow: /`. `/jobs-guest/` is also listed as disallowed in the named groups. The header says automated access without LinkedIn's express permission is "strictly prohibited" and points to the user agreement and crawling terms. | The guest endpoint JobSpy uses is disallowed, and LinkedIn says so explicitly. |
+| 2026-11-02 | User | Override for **Indeed** (JobSpy through apis.indeed.com): probe and use it despite `Disallow: /` on that host, as a personal tool. | The user chose "probe" after seeing the exact lines above. The risk is theirs: Indeed can block the IP or change the API. |
+| 2026-11-02 | User | Override for **LinkedIn** (guest endpoint through JobSpy): probe and use it despite `Disallow: /` and the "strictly prohibited" notice, as a personal tool. | Same: informed choice, risk theirs, no login and no account involved. |
+| 2026-11-02 | User | **Rekrute probes are run by the user, not by Claude.** Claude writes the probe and analyses the output file. | The robots.txt names Claude's own agents on `/offres.html`, and a custom user agent does not change who is fetching. The tool in production is not Claude. |
+| 2026-11-02 | Proposed | The guardrail "respect robots.txt" becomes "by default, unless the user logs a per-source override with the exact robots lines". Each override is revisited whenever a source starts blocking. | Records an informed exception instead of silently ignoring a rule. |
+
+## Spike findings (run 2026-11-02 from the sandbox, datacenter IP; details in docs/spike.md)
+
+| Date | Status | Decision / finding | Why it matters |
+|---|---|---|---|
+| 2026-11-02 | Verified | Indeed: 16 queries, 34 requests, all HTTP 200, no block. All 691 rows carry a Morocco signal. `location="Morocco"` returned the same rows as no location. | No `location` or `distance` setting is needed for the Morocco-wide v1. |
+| 2026-11-02 | Verified | Indeed's `hours_old` filter follows Indeed's own listing date, not `date_posted`: a 30-day window returned rows up to 53 days old by `date_posted`, a 7-day window up to 11. A 24 h window returned rows 0 to 1 day old. | Windows are real; `date_posted` is not. `first_seen` is the only "new". |
+| 2026-11-02 | Verified | Indeed costs about 2 requests per search (the second returns only duplicates) and up to 5 when a result set is slightly over one 100-row page. A keyword-free 24 h query returns a full page in 1 request. | Sets the poll budget. |
+| 2026-11-02 | Verified | Indeed: one 10-term OR query found 50 of the 62 HR-title postings that 6 single-term queries found in 7 days (81%), in 3 requests instead of 10. | One OR query per poll is nearly as good as many single terms. |
+| 2026-11-02 | Verified | Indeed: 92 of 295 HR-title rows (31%) have no company name. Same-source twins (company known): 6 groups of 295 (2%). | Anonymous rows are never merged (user rule), so cross-source duplicate alerts will happen for them. |
+| 2026-11-02 | Verified | Indeed Morocco-wide HR volume: about 10 new HR-title postings a day across all families, about 2 a day core recruiter (one Monday snapshot, 30-day figures capped). Casablanca is 46% of the rows that have a city. | Alert volume, and what a v2 rescope to Casablanca cuts. |
+| 2026-11-02 | Verified | LinkedIn through JobSpy: 429 on the 3rd request of the first query, about 12 s in, after two HTTP 200 responses, from the sandbox IP. Body is an HTML interstitial, no `Retry-After`. JobSpy logs an ERROR line and **returns the rows it already had, without raising**. | The stop rule fired. A block can hide inside a non-empty result, so the adapter must read the log. A lower bound: the IP may already be flagged. |
+| 2026-11-02 | Verified | LinkedIn pages are 10 rows, not 25. JobSpy's `start` went 0, 10, 27 (cumulative count added), so offsets 17 to 26 were skipped. It also always makes one trailing request after the last page, and that request was the one refused. | A 17-row window costs 3 requests through JobSpy, 2 with a direct fetch. |
+| 2026-11-02 | Verified | LinkedIn rows in a 24 h window have `date_posted` = None (17 of 17) and 6 of 17 have an empty location. Location strings mix city, region and district labels. | `first_seen` again; and a LinkedIn city rule for v2 needs a region list and aliases. |
+| 2026-11-02 | Verified (source) | JobSpy's LinkedIn session retries 429 and 5xx up to 3 times with backoff inside urllib3. The probe turned it off. | In production a block would stall a cron run for minutes unless the retry is disabled. |
+| 2026-11-02 | Verified | Draft title rules were wrong twice: they matched public-sector "Concours de Recrutement d'un ..." notices, and missed "Responsable ressources humaine" and "People Strategy" titles. Fixed in `spike/common.py`. Search-term precision is low because Indeed also matches descriptions (HR-title share: `recruteur` 12%, `chargé de formation` 12%, `chargé de recrutement` 44%, `ressources humaines` 7 d 66%). | The title filter is mandatory; carry the fixed rules into config. |
+| 2026-11-02 | Verified | Not measured: LinkedIn volume, overlap and canary (blocked), Rekrute (not run by Claude), Railway's real IP. | The spike is not finished; see OPEN. |
+
+## Proposed after the spike (to be approved with the spike)
+
+| Date | Status | Decision | Why |
+|---|---|---|---|
+| 2026-11-02 | Proposed | Phase 1 builds Indeed first. LinkedIn and Rekrute follow once measured. | Indeed is the only source proven from a datacenter IP, and it already gives about 10 postings a day. |
+| 2026-11-02 | Proposed | LinkedIn is conditional on the Railway run (S12). If Railway is blocked: run only the LinkedIn poll from a home machine, or drop LinkedIn from v1. If it works: replace JobSpy for LinkedIn with a small direct fetch (explicit `start` steps of 10, stop on a short page, no retry on 429, 24 h windows). | JobSpy's LinkedIn path skips results, wastes a trailing request and retries into a block. |
+| 2026-11-02 | Proposed | Indeed poll: one OR query over 48 h, no `location`, plus a keyword-free 24 h canary request. | Measured cost: about 3 + 1 requests per poll, 81% recall for the OR query. |
+| 2026-11-02 | Proposed | The 30-day seed is sliced, for example into 7-day windows per source. | A single 30-day Morocco-wide window exceeds the 300-row cap. |
+| 2026-11-02 | Proposed | The adapter runs JobSpy at `verbose=2`, reads its log, and marks a poll degraded on a 429 or other status line while still ingesting the rows it got. | JobSpy hides blocks inside partial results. |
+| 2026-11-02 | Proposed | Alerts: push core recruiter, recruitment support, sourcing, HRBP and HR management individually; send generalist/admin, payroll, training and other HR as a digest. Provisional. | About 3 to 5 pushes a day plus a digest of 8 to 12, from Indeed alone. Revisit with LinkedIn and Rekrute volumes. |
+| 2026-11-02 | Proposed | Schedule (Africa/Casablanca): weekdays 08:30, 10:30, 12:30, 14:30, 16:30, 18:30; Saturday 10:30 and 15:30; Sunday none. | At least 5 polls on weekdays. A guess until `first_seen` data exists. |
+
 ## Proposed design, challenged by the spike
 
 | Date | Status | Decision | Why |
@@ -111,10 +152,13 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | # | What | Who | What it blocks |
 |---|---|---|---|
 | 1 | ~~Create the new repo.~~ Done: `zakariaamoukhliss/hr-job-alerts`, attached to the session and cloned. | User | Nothing. |
-| 2 | Allow these domains in the environment's network policy: `www.rekrute.com`, `ma.indeed.com`, `apis.indeed.com`, `www.linkedin.com`. | User | The spike. |
-| 3 | Approve the revised spike plan (`spike-plan.md`). | User | The spike. |
+| 2 | ~~Allow the four domains.~~ Done: network access is Full. | User | Nothing. |
+| 3 | ~~Approve the spike plan.~~ Done (go given 2026-11-02). | User | Nothing. |
 | 4 | Create the Telegram bot with BotFather. Keep the token and chat id private: they go into Railway variables and `.env`, never into chat or git. | User | The Phase 1 notifier test. |
 | 5 | Say which Railway plan the account is on (Free, Hobby, Pro). | User | Volume size cap and included credit. |
 | 6 | Confirm the reading of "all job offers" (no employer filtering). | User | The title rules. |
 | 7 | Whether a Railway cron service can mount a volume, and whether Railway's egress IP is tolerated by LinkedIn and Indeed. | Tested (S12, Phase 3) | Choosing between cron and an always-on service; confirming the host. |
 | 8 | Push-or-digest policy per HR family. | Decided from the spike's per-family volume | Notifier behaviour in Phase 1. |
+| 9 | Run the Rekrute probe: `pip install requests beautifulsoup4` then `python spike/probe_rekrute.py`, and commit or send `spike/results/rekrute.json`. | User | Rekrute volume, HR filter IDs, sort order, overlap. |
+| 10 | Run the Indeed and LinkedIn probes on Railway (S12): add a service from this repo with `RAILWAY_DOCKERFILE_PATH=spike/Dockerfile`, read the deploy logs, send me the printed lines, delete the service. Steps in `docs/spike.md` section 10. | User | Whether Railway's IP can use LinkedIn at all. |
+| 11 | Approve the spike findings and the proposals above, to start Phase 1. | User | Phase 1. |

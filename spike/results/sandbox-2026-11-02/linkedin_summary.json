@@ -1,0 +1,21 @@
+{
+ "source": "linkedin",
+ "caps": {
+  "indeed": 60,
+  "linkedin": 30
+ },
+ "request_count": 3,
+ "stopped": "blocked: {'status': 429, 'path': '/jobs-guest/jobs/api/seeMoreJobPostings/search', 'after_requests': 3}",
+ "blocked": {
+  "status": 429,
+  "path": "/jobs-guest/jobs/api/seeMoreJobPostings/search",
+  "after_requests": 3
+ },
+ "queries": {
+  "S6_24h_ressources_humaines": {
+   "n_rows": 17,
+   "n_requests": 3,
+   "error": null
+  }
+ }
+}

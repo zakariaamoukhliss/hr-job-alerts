@@ -1,0 +1,289 @@
+{
+ "label": "S3_168h_assistant_RH",
+ "source": "indeed",
+ "params": {
+  "search_term": "assistant RH",
+  "hours_old": 168,
+  "results_wanted": 100
+ },
+ "n_rows": 20,
+ "error": null,
+ "n_requests": 2,
+ "secs": 0.9,
+ "requests": [
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:04+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 63865,
+   "secs": 0.54,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "assistant RH",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 20,
+   "next_cursor": false
+  },
+  {
+   "src": "indeed",
+   "ts": "2026-11-02T12:14:05+00:00",
+   "method": "POST",
+   "host": "apis.indeed.com",
+   "path": "/graphql",
+   "status": 200,
+   "bytes": 63865,
+   "secs": 0.21,
+   "server": "cloudflare",
+   "ctype": "application/json",
+   "retry_after": null,
+   "cf_mitigated": null,
+   "params": {
+    "what": "assistant RH",
+    "where": null,
+    "radius": null,
+    "start_h": "168",
+    "cursor": false
+   },
+   "results": 20,
+   "next_cursor": false
+  }
+ ],
+ "jobspy_logs": [
+  {
+   "ts": "2026-11-02T12:14:04+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 1 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:05+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "search page: 2 / 1"
+  },
+  {
+   "ts": "2026-11-02T12:14:05+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "found no jobs on page: 2"
+  },
+  {
+   "ts": "2026-11-02T12:14:05+00:00",
+   "logger": "JobSpy:Indeed",
+   "level": "INFO",
+   "msg": "finished scraping"
+  }
+ ],
+ "rows": [
+  {
+   "id": "in-6bd7f1106945ec49",
+   "site": "indeed",
+   "title": "ASSISTANT(E) RH",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-02",
+   "job_url": "https://ma.indeed.com/viewjob?jk=6bd7f1106945ec49",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-3796d8617b73183f",
+   "site": "indeed",
+   "title": "Profil RH à Tanger",
+   "company": null,
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3796d8617b73183f",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-d1d09564203b0e80",
+   "site": "indeed",
+   "title": "Assistant(e) Administration RH & Paie – Casablanca",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-11-01",
+   "job_url": "https://ma.indeed.com/viewjob?jk=d1d09564203b0e80",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-ae26bb8ba3c74d29",
+   "site": "indeed",
+   "title": "Assistant(e) administration rh & paie - casablanca",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=ae26bb8ba3c74d29",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-4ec7719343b62006",
+   "site": "indeed",
+   "title": "Assistant(e) Administratif RH (H/F) – Stage 2 mois rémunéré – Français courant exigé",
+   "company": "Onvousassure.com",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-30",
+   "job_url": "https://ma.indeed.com/viewjob?jk=4ec7719343b62006",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-048f0848317d26d3",
+   "site": "indeed",
+   "title": "Profil rh à tanger",
+   "company": "best profil",
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-10-29",
+   "job_url": "https://ma.indeed.com/viewjob?jk=048f0848317d26d3",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a7ece378d0cc8cd3",
+   "site": "indeed",
+   "title": "Assistante Administrative ANGLOPHONE - RABAT",
+   "company": "LION CONSULTING RH",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a7ece378d0cc8cd3",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-2a872ee4de6d04a8",
+   "site": "indeed",
+   "title": "Assistant(e) Ressources Humaines – Casablanca",
+   "company": "GTI",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=2a872ee4de6d04a8",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-3d12721280d13084",
+   "site": "indeed",
+   "title": "Assistant(e) Ressources Humaines H/F",
+   "company": "ELYAMAJE",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3d12721280d13084",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-05d6a66e4681908c",
+   "site": "indeed",
+   "title": "Offre de Stage : Assistant(e) Ressources Humaines (RH) – 3 mois",
+   "company": "EXIA TECHNOLOGIES",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-28",
+   "job_url": "https://ma.indeed.com/viewjob?jk=05d6a66e4681908c",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-a34f0d6d66612725",
+   "site": "indeed",
+   "title": "Assistante Administrative - HAY RIAD",
+   "company": "BRICOMA",
+   "location": "Rabat, 4, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a34f0d6d66612725",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-a4e9fbbd84c37284",
+   "site": "indeed",
+   "title": "Assistant rh social",
+   "company": "NEWREST MAROC SERVICES",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=a4e9fbbd84c37284",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-857c938a1eca4050",
+   "site": "indeed",
+   "title": "Assistant rh paie",
+   "company": "NEWREST MAROC SERVICES",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=857c938a1eca4050",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-3cecca384794ced5",
+   "site": "indeed",
+   "title": "ASSISTANTE ADMINISTRATION RH /MOTORISEE/NOUACEUR",
+   "company": "hotin",
+   "location": "6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=3cecca384794ced5",
+   "desc_mentions_casablanca": true
+  },
+  {
+   "id": "in-75ff0a350230ae43",
+   "site": "indeed",
+   "title": "Assistant(e) RH (Social) - H/F",
+   "company": "Newrest",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=75ff0a350230ae43",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-fde9d0d8bc1c9275",
+   "site": "indeed",
+   "title": "ASSISTANT RH PAIE",
+   "company": "Newrest",
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-27",
+   "job_url": "https://ma.indeed.com/viewjob?jk=fde9d0d8bc1c9275",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-18da2df3e205e0f9",
+   "site": "indeed",
+   "title": "Chargée d’accueil – Marrakech (route d’ourika)",
+   "company": null,
+   "location": "Marrakech, 7, MA",
+   "date_posted": "2026-10-26",
+   "job_url": "https://ma.indeed.com/viewjob?jk=18da2df3e205e0f9",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-45b6322fd1f6c1cd",
+   "site": "indeed",
+   "title": "Assistante gouvernante",
+   "company": "ARTUS Tanger",
+   "location": "Tanger, 1, MA",
+   "date_posted": "2026-10-26",
+   "job_url": "https://ma.indeed.com/viewjob?jk=45b6322fd1f6c1cd",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-81c9e0e557d2cf49",
+   "site": "indeed",
+   "title": "Assistante administration rh (h/f) – nouaceur",
+   "company": "hotin",
+   "location": "6, MA",
+   "date_posted": "2026-10-26",
+   "job_url": "https://ma.indeed.com/viewjob?jk=81c9e0e557d2cf49",
+   "desc_mentions_casablanca": false
+  },
+  {
+   "id": "in-862cc349723a0b65",
+   "site": "indeed",
+   "title": "Stagiaire Assistant(e) RH – Casablanca - Maroc",
+   "company": null,
+   "location": "Casablanca, 6, MA",
+   "date_posted": "2026-10-22",
+   "job_url": "https://ma.indeed.com/viewjob?jk=862cc349723a0b65",
+   "desc_mentions_casablanca": true
+  }
+ ]
+}
