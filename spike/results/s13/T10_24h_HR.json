@@ -1,0 +1,156 @@
+{
+ "label": "T10_24h_HR",
+ "input": {
+  "keywords": "HR",
+  "location": "Morocco",
+  "timePosted": "r86400",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 8.8,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 0
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 9,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4484336163",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-ressources-humaines-h-f-at-ifcar-solutions-4484336163?position=1&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=nlWT%2B%2B7AzCQSB1MDCjoQmw%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.739Z",
+   "labels": []
+  },
+  {
+   "jobId": "4485431735",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/hrbp-morocco-at-midea-group-4485431735?position=2&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=ZLneAlfEcPvwJWwzCuyvnw%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.739Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4486143610",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/staffing-specialist-at-aptiv-4486143610?position=3&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=C%2FV8g%2Bade0BTluftk79Wtg%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.740Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486153419",
+   "title": "Chargé de paie confirmé (F/H)",
+   "company": "Concentrix",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/charg%C3%A9-de-paie-confirm%C3%A9-f-h-at-concentrix-4486153419?position=4&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=ro%2FCAFQQKRN2UZnKpK9JzQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.740Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484364152",
+   "title": "Payroll Expert | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-expert-france-at-deel-4484364152?position=5&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=RcmywvSEL0xhJR0cfPZjGw%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.741Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486158390",
+   "title": "Responsable Paie Française | Rabat",
+   "company": "Catamania",
+   "location": "Prefecture of Casablanca, Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-paie-fran%C3%A7aise-rabat-at-catamania-4486158390?position=6&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=deFouB96akOd6YmFhglBJw%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.741Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484361200",
+   "title": "Payroll Implementation Manager | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-implementation-manager-france-at-deel-4484361200?position=7&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=ScBXNEyxPh4kF8%2F0Ui%2B30w%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.741Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486108873",
+   "title": "Morocco Online Language School Franchise Partnership",
+   "company": "Lingua Learn Franchise Group",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/morocco-online-language-school-franchise-partnership-at-lingua-learn-franchise-group-4486108873?position=8&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=QhU2hRkOe1OYS9jJx%2B0Bow%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.741Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485462950",
+   "title": "Local Occupational Health, Safety & Wellbeing Officer",
+   "company": "Allianz Services",
+   "location": "Casablanca Metropolitan Area",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/local-occupational-health-safety-wellbeing-officer-at-allianz-services-4485462950?position=9&pageNum=0&refId=XcZElB9TuB7Rlt3K1zki8w%3D%3D&trackingId=OTf8vgPX1Dr8ZWFHBtH%2BQA%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:24.742Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  }
+ ]
+}

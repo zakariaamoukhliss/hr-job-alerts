@@ -1,0 +1,62 @@
+{
+ "label": "T4_1h_recruiter",
+ "input": {
+  "keywords": "recruiter",
+  "location": "Morocco",
+  "timePosted": "r3600",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 21.0,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 0
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 1,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4475570164",
+   "title": "Responsable boutique",
+   "company": "Maymana",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-boutique-at-maymana-4475570164?position=1&pageNum=0&refId=3nEnfZDj1QYNIM8OGmFK%2BQ%3D%3D&trackingId=5Bhnm6BkJVvXSDJroxNmpA%3D%3D",
+   "discoveredAt": "2026-11-02T12:56:50.381Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  }
+ ]
+}

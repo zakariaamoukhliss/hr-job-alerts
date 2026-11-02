@@ -1,0 +1,166 @@
+{
+ "label": "T9_24h_assistant_RH",
+ "input": {
+  "keywords": "assistant RH",
+  "location": "Morocco",
+  "timePosted": "r86400",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 20.9,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 0
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 10,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4486143610",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/staffing-specialist-at-aptiv-4486143610?position=1&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=fFsngje28vNeHJKxIL23lQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.650Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486153419",
+   "title": "Chargé de paie confirmé (F/H)",
+   "company": "Concentrix",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/charg%C3%A9-de-paie-confirm%C3%A9-f-h-at-concentrix-4486153419?position=2&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=kjxCCla2g%2F%2BXvVdia%2FlX4g%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.651Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485480016",
+   "title": "Responsable administratif, paie et facturation (H/F)",
+   "company": "Maroc Emploi",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-administratif-paie-et-facturation-h-f-at-maroc-emploi-4485480016?position=3&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=yxmBd2vybRMkomBXI49lsw%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.742Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484336163",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-ressources-humaines-h-f-at-ifcar-solutions-4484336163?position=4&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=mcUJmHoH%2FQHQS4JuL%2B%2B%2BAQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.743Z",
+   "labels": []
+  },
+  {
+   "jobId": "4485431735",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/hrbp-morocco-at-midea-group-4485431735?position=5&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=%2BwANPebQxT3F%2Bkx7O2ld9Q%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.743Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4484364152",
+   "title": "Payroll Expert | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-expert-france-at-deel-4484364152?position=6&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=0Ggdf2wxbuGUjPnXQvoPWQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.744Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486158390",
+   "title": "Responsable Paie Française | Rabat",
+   "company": "Catamania",
+   "location": "Prefecture of Casablanca, Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-paie-fran%C3%A7aise-rabat-at-catamania-4486158390?position=7&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=ZxVReU0xAPFbywyDQoX2Lw%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.744Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484531539",
+   "title": "Assistant (e) Administratif (ve) et Financier (ère) - Office Manager",
+   "company": "ISG International Service Group",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/assistant-e-administratif-ve-et-financier-%C3%A8re-office-manager-at-isg-international-service-group-4484531539?position=8&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=I9rjmxciPlkPoc%2FzDEqkgQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.744Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4485426192",
+   "title": "FSE Rabat : Concours de Recrutement d'un Administrateur 2ème grade en Management et Gouvernance",
+   "company": "Khedmalink.ma",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-01",
+   "url": "https://ma.linkedin.com/jobs/view/fse-rabat-concours-de-recrutement-d-un-administrateur-2%C3%A8me-grade-en-management-et-gouvernance-at-khedmalink-ma-4485426192?position=9&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=JfGHYb3YQDC0a3g7UESYPA%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.745Z",
+   "labels": []
+  },
+  {
+   "jobId": "4485462292",
+   "title": "Concours ENS Fès 2026 : Recrutement d'un Technicien 3ème Grade en Gestion des Entreprises",
+   "company": "Khedmalink.ma",
+   "location": "arrondissement de Fès-Médina, Fès-Meknès, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/concours-ens-f%C3%A8s-2026-recrutement-d-un-technicien-3%C3%A8me-grade-en-gestion-des-entreprises-at-khedmalink-ma-4485462292?position=10&pageNum=0&refId=8zQujCXHudrD1FEXUco8Mg%3D%3D&trackingId=9Qs8vItSfdWSqHsUFbWf2A%3D%3D",
+   "discoveredAt": "2026-11-02T12:58:13.745Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  }
+ ]
+}

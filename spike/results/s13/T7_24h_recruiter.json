@@ -1,0 +1,120 @@
+{
+ "label": "T7_24h_recruiter",
+ "input": {
+  "keywords": "recruiter",
+  "location": "Morocco",
+  "timePosted": "r86400",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 20.8,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 0
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 6,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4486143610",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/staffing-specialist-at-aptiv-4486143610?position=1&pageNum=0&refId=ezxy5nGUmSN6plS0OFy2dg%3D%3D&trackingId=yWeIFvcDSlSSJXrUS1eKzQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:34.038Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484336163",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-ressources-humaines-h-f-at-ifcar-solutions-4484336163?position=2&pageNum=0&refId=ezxy5nGUmSN6plS0OFy2dg%3D%3D&trackingId=DellKwTgna1Ht%2Bwxnfje4Q%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:34.038Z",
+   "labels": []
+  },
+  {
+   "jobId": "4486108873",
+   "title": "Morocco Online Language School Franchise Partnership",
+   "company": "Lingua Learn Franchise Group",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/morocco-online-language-school-franchise-partnership-at-lingua-learn-franchise-group-4486108873?position=3&pageNum=0&refId=ezxy5nGUmSN6plS0OFy2dg%3D%3D&trackingId=yWP2PbxPort2G%2BoJfzMqbg%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:34.039Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485431735",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/hrbp-morocco-at-midea-group-4485431735?position=5&pageNum=0&refId=ezxy5nGUmSN6plS0OFy2dg%3D%3D&trackingId=0UfBmX8dd7%2FaeX%2FjKLZNhQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:34.041Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4475570164",
+   "title": "Responsable boutique",
+   "company": "Maymana",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-boutique-at-maymana-4475570164?position=6&pageNum=0&refId=ezxy5nGUmSN6plS0OFy2dg%3D%3D&trackingId=MAzl5LruLy60WoN%2BX5lQjA%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:34.041Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486147500",
+   "title": "Manager Commerce F/H (Meknes)",
+   "company": "Decathlon",
+   "location": "Meknes, Fès-Meknès, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/manager-commerce-f-h-meknes-at-decathlon-4486147500?position=7&pageNum=0&refId=ezxy5nGUmSN6plS0OFy2dg%3D%3D&trackingId=m8AQVjjJ%2BbWXCIuBn095hg%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:34.041Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "label": "T2_1h_ressources_humaines",
+ "input": {
+  "keywords": "ressources humaines",
+  "location": "Morocco",
+  "timePosted": "r3600",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 20.8,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 0
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 3,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4484364152",
+   "title": "Payroll Expert | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-expert-france-at-deel-4484364152?position=1&pageNum=0&refId=CYeRL9%2FxJhsl%2Far2p5mQcQ%3D%3D&trackingId=3W9arLptnbLush96dex3yQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:56:11.429Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484361200",
+   "title": "Payroll Implementation Manager | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-implementation-manager-france-at-deel-4484361200?position=2&pageNum=0&refId=CYeRL9%2FxJhsl%2Far2p5mQcQ%3D%3D&trackingId=eu2EgrjeefeCN8LDxFw%2Fyw%3D%3D",
+   "discoveredAt": "2026-11-02T12:56:11.430Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4475570164",
+   "title": "Responsable boutique",
+   "company": "Maymana",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-boutique-at-maymana-4475570164?position=3&pageNum=0&refId=CYeRL9%2FxJhsl%2Far2p5mQcQ%3D%3D&trackingId=QkTlWtEnlmZdRICym4Iebw%3D%3D",
+   "discoveredAt": "2026-11-02T12:56:11.430Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  }
+ ]
+}

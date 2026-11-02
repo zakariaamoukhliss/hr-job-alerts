@@ -1,0 +1,190 @@
+{
+ "label": "T6_24h_recruteur",
+ "input": {
+  "keywords": "recruteur",
+  "location": "Morocco",
+  "timePosted": "r86400",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 12.8,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 12
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 12,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4486143610",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/staffing-specialist-at-aptiv-4486143610?position=1&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=2nuAhw0EUfMcrG2s2%2FH9hg%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.607Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484336163",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-ressources-humaines-h-f-at-ifcar-solutions-4484336163?position=3&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=cXsAaJI2%2F4S7R%2Fn0x7SrBQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.608Z",
+   "labels": []
+  },
+  {
+   "jobId": "4486108873",
+   "title": "Morocco Online Language School Franchise Partnership",
+   "company": "Lingua Learn Franchise Group",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/morocco-online-language-school-franchise-partnership-at-lingua-learn-franchise-group-4486108873?position=4&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=WkJ3jD%2Bcu%2BJRnf9lgfwvWA%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.609Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4475570164",
+   "title": "Responsable boutique",
+   "company": "Maymana",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-boutique-at-maymana-4475570164?position=5&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=EhHn4uygFtAvLcA2gCk15w%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.609Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486145822",
+   "title": "Country Manager - Morocco (DMC)",
+   "company": "Magic Travels",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/country-manager-morocco-dmc-at-magic-travels-4486145822?position=6&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=tnMPm2YCDBzZtTEje0u2aA%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.609Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4485459833",
+   "title": "Directeur de Restaurant (H/F) – Restauration Rapide – Maroc",
+   "company": "Vocation & Talents",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/directeur-de-restaurant-h-f-%E2%80%93-restauration-rapide-%E2%80%93-maroc-at-vocation-talents-4485459833?position=7&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=g7C4fowZ%2FmBtZ9%2FDktbktg%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.609Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485431735",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/hrbp-morocco-at-midea-group-4485431735?position=8&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=OlNbgH5jxam5RlXX5nAu4A%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.609Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4484364108",
+   "title": "DIRECTEUR GÉNÉRAL – FILIALE AUTOMOBILE [H/F]",
+   "company": "DIORH",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/directeur-g%C3%A9n%C3%A9ral-%E2%80%93-filiale-automobile-h-f-at-diorh-4484364108?position=9&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=ic7Qjs2u0pC195WCxjN2Yg%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.610Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485708582",
+   "title": "Recrutement setters professionnels",
+   "company": "Business 360°",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/recrutement-setters-professionnels-at-business-360%C2%B0-4485708582?position=10&pageNum=0&refId=fXf%2BHTvLVpZ%2BbEz3NYDdmw%3D%3D&trackingId=l4NtpGzP%2FCBXBxe%2FOcbTVA%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:10.611Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484522388",
+   "title": "Business Development Manager, Morocco",
+   "company": "Headout",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/business-development-manager-morocco-at-headout-4484522388?position=1&pageNum=1&refId=3M3Fq%2BS4KSIqvNk9%2FWJiiQ%3D%3D&trackingId=Nr5PWen7KXGYkYtqoI7Tkg%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:12.037Z",
+   "labels": []
+  },
+  {
+   "jobId": "4486147500",
+   "title": "Manager Commerce F/H (Meknes)",
+   "company": "Decathlon",
+   "location": "Meknes, Fès-Meknès, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/manager-commerce-f-h-meknes-at-decathlon-4486147500?position=2&pageNum=1&refId=3M3Fq%2BS4KSIqvNk9%2FWJiiQ%3D%3D&trackingId=kxwf5peHGW21rOvrceUhSA%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:12.037Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4481348965",
+   "title": "Team leader anglophone",
+   "company": "INTELCIA",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-01",
+   "url": "https://ma.linkedin.com/jobs/view/team-leader-anglophone-at-intelcia-4481348965?position=3&pageNum=1&refId=3M3Fq%2BS4KSIqvNk9%2FWJiiQ%3D%3D&trackingId=sNUY0Na3V%2BdQGtQ1RgcX0w%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:12.037Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  }
+ ]
+}

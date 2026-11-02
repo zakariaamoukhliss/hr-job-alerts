@@ -12,6 +12,7 @@ Run on 2026-11-02 (a Monday), about 12:10 to 12:16 UTC, from the cloud sandbox (
 | LinkedIn via JobSpy | 1 of 10 planned | 3 (30) | Requests 1 and 2 returned 200; request 3 returned **429**. Stopped. 17 rows from that one query. |
 | LinkedIn from Railway (S12) | 1 of 10 planned | 1 (30) | The **first** request returned 429. 0 rows. Stopped. |
 | Indeed from Railway (S12) | 4 of 16 seen | 10 seen (60) | HTTP 200 on every request in the pasted log, which ends after the 300-row `S1_720h` query. The rest of that log has not reached me. |
+| LinkedIn via a hosted scraper (S13, Apify) | 14 runs | 101 jobs, $0.10 | **Works.** No block on any run, every run SUCCEEDED, 9 to 70 s each. See section 12. |
 | Rekrute | 0 | 0 (40) | Not run yet. It now runs as a Railway service (section 10). |
 
 ## 2. Volume (Morocco-wide, HR titles)
@@ -150,16 +151,35 @@ You said LinkedIn is the source that matters: its own push alerts reach you hour
 
 | Option | Delay after a posting appears | Cost | Main risk | View |
 |---|---|---|---|---|
-| **A. Hosted scraper called from Railway** (Apify `practicaltools/linkedin-jobs`, which uses residential proxies on its side) | polling interval (10 to 15 min) + LinkedIn's indexing lag + run time: roughly 10 to 20 min | about $2 to $6 a month at the listed $0.001 per job (estimate) | the actor is small (44 monthly users) and can break; same terms exposure as any scraping, which you accepted | **Recommended. Test first (S13).** |
+| **A. Hosted scraper called from Railway** (Apify `practicaltools/linkedin-jobs`, which uses residential proxies on its side) | polling interval (5 to 10 min) + run time (9 to 70 s measured) + LinkedIn's own lag (unmeasured) | about $2 to $4 a month (estimate from measured prices) | the actor is small (44 monthly users) and can break; same terms exposure as any scraping, which you accepted | **Works in test (S13). Recommended.** |
 | **B. Your own device on a home connection** (old Android phone with Termux, Raspberry Pi, mini PC), polling LinkedIn directly | polling interval (5 to 10 min is possible) + indexing lag | $0 to about $50 once | needs a device and a reliable home connection and power | Best long-term fallback. You said you have no machine. |
 | C. Our own scraper through a rented residential proxy | as A | a proxy subscription plus our maintenance | same as A with more work for us | Not recommended: A without the convenience. |
 | D. A logged-in LinkedIn session from Railway | as A | none | can get your own account restricted, and still comes from a flagged IP | Rejected. |
 | E. LinkedIn's own alerts | hours, in your experience (LinkedIn's help page lists daily or weekly) | none | too slow | Keep on as a safety net. |
 | F. Hourly-refreshed job feeds | an hour or more | varies | too slow for the goal | Rejected. |
 
-**S13, the next step (not run yet).** From a session that has your Apify token, run the actor for `ressources humaines`, `recruteur`, `recruiter` and `talent acquisition`, location Morocco, past-hour and 24 h windows, 2 pages each, no descriptions, with total spend capped at $0.50. Report: jobs per query and window, the fields returned (and that none is personal data), run time, cost per run, and overlap with Indeed. **Pass** if past-hour Morocco HR jobs come back, a run takes under about 2 minutes, and the projected monthly cost stays under about $15. Then the Railway cron calls the actor every 10 to 15 minutes in working hours and the normal pipeline decides what is new.
+**S13 results (run 2026-11-02, from the sandbox, with your Apify token; 14 runs, 101 jobs, $0.101 of the $5 free credit).**
 
-**What you do for S13:** create a free Apify account, copy its API token, and add it as `APIFY_TOKEN` in the cloud environment settings (Network secrets if your app offers it, otherwise an environment variable). Never paste it in chat. Start a new session in this repo afterwards: a new session is what picks the variable up.
+- **It works where JobSpy was refused.** Every run succeeded and none was blocked. The residential proxy worked on the Free plan and was not billed to us (0 GB). A run takes about 9 to 20 s, once 70 s.
+- **It reads the same data.** Its first 24 h run returned the same 17 LinkedIn jobs that my blocked JobSpy query had seen 40 minutes earlier (the job IDs match).
+- **Fields returned:** `jobId`, `title`, `company`, `location`, `datePosted`, `url`, `discoveredAt`, `labels`. No description (we do not ask for it), no recruiter name, no email. `datePosted` is filled in even for fresh postings, where JobSpy gave `None`.
+- **Newest first:** `sortBy: "DD"` works, so one page (10 jobs) is enough for a short window.
+- **Custom windows work.** The actor's own menu stops at "past hour", but its `linkedinParams` override took `f_TPR=r172800` (48 h) and returned five older jobs, including a core recruiter role (**"Talent Acquisition Advisor", Expleo Group, posted 31 October**). So a 10 to 15 minute window (`r600`, `r900`) is available. A 15-minute window returned 0 jobs at the time of the test, which is plausible but not proof that the override is exact; Phase 1 checks it against the hour window.
+- **Volume on LinkedIn, Morocco, last 24 h (Monday):** 24 unique jobs across five search terms, 9 with an HR title. None of the 24 was a clear core recruiter role: the one core-looking title, "Recrutement setters professionnels", is a sales hiring ad (a false positive). The 48 h run did show one real core role, "Talent Acquisition Advisor" at Expleo Group, posted 31 October. Past hour at about 14:00 Casablanca time: 4 unique jobs across four terms. So core recruiter postings look rare on LinkedIn in Morocco (roughly one every few days in this sample), and most alerts will be adjacent HR roles. One day is a small sample.
+- **Overlap with Indeed:** 0 of the 9 HR-title LinkedIn jobs were found on Indeed (company + title + city rule). LinkedIn is mostly different jobs from Indeed, which supports your view that you need it.
+- **One OR query is not enough here:** it found 7 of the 9 HR jobs the single terms found (it missed one real HR role). Use a few focused queries per poll.
+- **Cost, measured:** $0.001 per job returned, nothing else (no per-run fee, no proxy charge). 101 jobs = $0.101.
+
+**Cost and delay at different polling speeds (estimates).** The expensive part is paying for the same job again at every poll. With the override, the window can be about twice the poll interval, so each job is charged roughly twice, or about three times counting jobs that match more than one query. At about 25 matching jobs a day that is roughly 50 to 80 charged jobs a day, **about $2 to $4 a month at any cadence from 5 to 15 minutes**. Without the override (one-hour window) the same jobs are charged 6 to 12 times at 10 to 5 minute polling, which would be $8 to $17 a month, so the override is worth using. The delay between a job appearing on LinkedIn and your alert is the poll interval (5 to 10 minutes), plus the actor's run time (typically 10 to 20 s), plus LinkedIn's own lag before a new posting appears in search. I could not measure that last part; Phase 1 will, by comparing our `first_seen` with LinkedIn's own "posted N minutes ago" text.
+
+**Risks of this path, and how the design answers them**
+
+| Risk | Answer |
+|---|---|
+| The actor is small (482 users, 44 in the last 30 days; 98.4% of 4,882 recent runs succeeded) and one maintainer can stop updating it or change its price. | Alert on a failed or empty-canary run; keep a second actor with the same input shape in config as a fallback; plan B (own device) stays on the list. |
+| The Free plan hard-stops at $5 a month. LinkedIn would go silent. | A run that fails to start is a loud failure alert, and the usage API is checked so we warn at 80%. Expected spend is well under $5. If it ever grows, the Starter plan is $19. |
+| It is still scraping LinkedIn, through residential proxies, against LinkedIn's robots.txt and terms. | Recorded as your decision. The vendor carries the proxy and the maintenance; the exposure is the same as any scraping of LinkedIn. |
+| Running a billed API from a poller can run away. | Every call carries a per-run charge cap (`maxTotalChargeUsd`), tested here at $0.10. |
 
 **An honest limit.** Whichever path works, the delay is the polling interval plus LinkedIn's own lag plus the run time. That is minutes, not seconds. It is still far ahead of hours.
 

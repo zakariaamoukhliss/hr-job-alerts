@@ -1,0 +1,250 @@
+{
+ "label": "T11_24h_OR",
+ "input": {
+  "keywords": "recruteur OR recruiter OR \"talent acquisition\" OR \"ressources humaines\" OR RH OR HR OR paie OR sourcer OR \"business partner\"",
+  "location": "Morocco",
+  "timePosted": "r86400",
+  "sortBy": "DD",
+  "maxPages": 3,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 8.7,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 0
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 17,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4485431735",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/hrbp-morocco-at-midea-group-4485431735?position=1&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=5G38leDZSdiJWXcOWEowdA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.720Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4486143610",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/staffing-specialist-at-aptiv-4486143610?position=2&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=VOMJjXVZiOyy0Okh%2F69Bnw%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.720Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484336163",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-ressources-humaines-h-f-at-ifcar-solutions-4484336163?position=3&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=8lkB1FQCxIfOq%2BVyX1nkXA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.721Z",
+   "labels": []
+  },
+  {
+   "jobId": "4484364152",
+   "title": "Payroll Expert | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-expert-france-at-deel-4484364152?position=4&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=LPxEVvOHKypAwcTMyA5%2FRQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.721Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486158390",
+   "title": "Responsable Paie Française | Rabat",
+   "company": "Catamania",
+   "location": "Prefecture of Casablanca, Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-paie-fran%C3%A7aise-rabat-at-catamania-4486158390?position=5&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=NYADQKh27kaamO%2FHuMna9Q%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.721Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486153419",
+   "title": "Chargé de paie confirmé (F/H)",
+   "company": "Concentrix",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/charg%C3%A9-de-paie-confirm%C3%A9-f-h-at-concentrix-4486153419?position=6&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=7BGCCR0sFNutvB5sC%2BOLUQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.721Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484361200",
+   "title": "Payroll Implementation Manager | France",
+   "company": "Deel",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/payroll-implementation-manager-france-at-deel-4484361200?position=7&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=vkWac9ENzDblspqvBjwa3A%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.721Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485480016",
+   "title": "Responsable administratif, paie et facturation (H/F)",
+   "company": "Maroc Emploi",
+   "location": "Casablanca, Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-administratif-paie-et-facturation-h-f-at-maroc-emploi-4485480016?position=8&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=M21dob7T2nuVMSsDcbQTGA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.722Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4485459833",
+   "title": "Directeur de Restaurant (H/F) – Restauration Rapide – Maroc",
+   "company": "Vocation & Talents",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/directeur-de-restaurant-h-f-%E2%80%93-restauration-rapide-%E2%80%93-maroc-at-vocation-talents-4485459833?position=9&pageNum=0&refId=nm6n9f%2BZP3qYAkV2%2BNn%2FTw%3D%3D&trackingId=Pg0RhrAYYMJbasISz8G40w%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:43.722Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486145822",
+   "title": "Country Manager - Morocco (DMC)",
+   "company": "Magic Travels",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/country-manager-morocco-dmc-at-magic-travels-4486145822?position=1&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=oqZYZGZdDKqOtyRnOfjt%2Bw%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.992Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4484364108",
+   "title": "DIRECTEUR GÉNÉRAL – FILIALE AUTOMOBILE [H/F]",
+   "company": "DIORH",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/directeur-g%C3%A9n%C3%A9ral-%E2%80%93-filiale-automobile-h-f-at-diorh-4484364108?position=2&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=Z040quW%2FhdeM3OOHcRaDtw%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.992Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484522388",
+   "title": "Business Development Manager, Morocco",
+   "company": "Headout",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/business-development-manager-morocco-at-headout-4484522388?position=3&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=Ig6cLmfGFyMqtmMndKQCww%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.992Z",
+   "labels": []
+  },
+  {
+   "jobId": "4483998575",
+   "title": "Responsable Administratif et Financier Régional",
+   "company": "Confidentiel",
+   "location": "Casablanca Metropolitan Area",
+   "datePosted": "2026-11-01",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-administratif-et-financier-r%C3%A9gional-at-confidentiel-4483998575?position=4&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=wuHYxViO6FVVmocVZbP0BA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.993Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4486108873",
+   "title": "Morocco Online Language School Franchise Partnership",
+   "company": "Lingua Learn Franchise Group",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/morocco-online-language-school-franchise-partnership-at-lingua-learn-franchise-group-4486108873?position=5&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=wUk7jGEsTD4P22q60A5UcA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.993Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4475570164",
+   "title": "Responsable boutique",
+   "company": "Maymana",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-boutique-at-maymana-4475570164?position=6&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=WFGuMVwHBpb7EBMxbDohmQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.995Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486151015",
+   "title": "Finance Manager MEA",
+   "company": "Harmattan AI",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/finance-manager-mea-at-harmattan-ai-4486151015?position=7&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=JnRvnwB11zF79ILoN6TQpA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.995Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4486163198",
+   "title": "Directeur du contrôle de gestion",
+   "company": "ORH Assessment",
+   "location": "Casablanca Metropolitan Area",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/directeur-du-contr%C3%B4le-de-gestion-at-orh-assessment-4486163198?position=8&pageNum=1&refId=EoNI5kPRBc8ds5WgHS6DEA%3D%3D&trackingId=an9UCBT%2BWMMtS1nYb1N8VA%3D%3D",
+   "discoveredAt": "2026-11-02T12:59:45.995Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "label": "T8_24h_talent_acquisition",
+ "input": {
+  "keywords": "talent acquisition",
+  "location": "Morocco",
+  "timePosted": "r86400",
+  "sortBy": "DD",
+  "maxPages": 2,
+  "fetchDescription": false,
+  "maxRequestsPerCrawl": 10,
+  "proxy": {
+   "useApifyProxy": true,
+   "apifyProxyGroups": [
+    "RESIDENTIAL"
+   ]
+  }
+ },
+ "status": "SUCCEEDED",
+ "secs": 20.9,
+ "usageTotalUsd": 0,
+ "chargedEventCounts": {
+  "job_scraped": 4
+ },
+ "pricingInfo": {
+  "minimalMaxTotalChargeUsd": null,
+  "pricingModel": "PAY_PER_EVENT",
+  "isPriceChangeNotificationSuppressed": false,
+  "createdAt": "2026-03-05T18:59:07.354Z",
+  "startedAt": "2026-03-05T18:59:07.354Z",
+  "apifyMarginPercentage": 0.2,
+  "pricingPerEvent": {
+   "actorChargeEvents": {
+    "job_scraped": {
+     "eventTitle": "Job",
+     "eventDescription": "A single job object",
+     "isPrimaryEvent": true,
+     "eventPriceUsd": 0.001
+    }
+   }
+  }
+ },
+ "n_items": 4,
+ "keys_not_saved": [
+  "extractedAt",
+  "logo",
+  "source"
+ ],
+ "rows": [
+  {
+   "jobId": "4486143610",
+   "title": "Staffing specialist",
+   "company": "Aptiv",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/staffing-specialist-at-aptiv-4486143610?position=1&pageNum=0&refId=J%2FFHsYXGGWfxpPiaQE1p9A%3D%3D&trackingId=KkrbVsW4rp50wZ8daEIXuQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:47.988Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  },
+  {
+   "jobId": "4484336163",
+   "title": "RESPONSABLE RESSOURCES HUMAINES (H/F)",
+   "company": "IFCAR SOLUTIONS",
+   "location": "Rabat, Rabat-Salé-Kénitra, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/responsable-ressources-humaines-h-f-at-ifcar-solutions-4484336163?position=2&pageNum=0&refId=J%2FFHsYXGGWfxpPiaQE1p9A%3D%3D&trackingId=m6wwfOhaMuOVKJD3lYZFSw%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:47.988Z",
+   "labels": []
+  },
+  {
+   "jobId": "4485431735",
+   "title": "HRBP-Morocco",
+   "company": "Midea Group",
+   "location": "Casablanca-Settat, Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/hrbp-morocco-at-midea-group-4485431735?position=3&pageNum=0&refId=J%2FFHsYXGGWfxpPiaQE1p9A%3D%3D&trackingId=xFj%2BgCGoQw24Pn%2BK%2BA7BPQ%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:47.989Z",
+   "labels": [
+    "Actively Hiring"
+   ]
+  },
+  {
+   "jobId": "4486108873",
+   "title": "Morocco Online Language School Franchise Partnership",
+   "company": "Lingua Learn Franchise Group",
+   "location": "Morocco",
+   "datePosted": "2026-11-02",
+   "url": "https://ma.linkedin.com/jobs/view/morocco-online-language-school-franchise-partnership-at-lingua-learn-franchise-group-4486108873?position=4&pageNum=0&refId=J%2FFHsYXGGWfxpPiaQE1p9A%3D%3D&trackingId=hq7NgGfIWuenyctexVhk8w%3D%3D",
+   "discoveredAt": "2026-11-02T12:57:47.989Z",
+   "labels": [
+    "Be an early applicant"
+   ]
+  }
+ ]
+}
