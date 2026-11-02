@@ -123,8 +123,8 @@ Not measured. See the end for the probe. The saved job-radar page confirms the c
 ## 9. Decisions proposed for the log (not yet logged as decided)
 
 1. **Phase 1 starts with Indeed.** It is the only source proven from a datacenter IP, Railway included.
-2. **LinkedIn is out of v1 unless you decide otherwise.** Railway refuses it on the first request. Options: (a) leave it out, and add it later if you ever have a non-datacenter IP; (b) switch on LinkedIn's own job alert for "Human Resources" in Morocco in the LinkedIn app, which needs no engineering and already pushes to your phone; (c) a paid residential proxy through JobSpy's `proxies` setting. I would not build (c): it is a way around LinkedIn's block, on top of a robots.txt that already disallows the endpoint, and it adds a monthly cost. Your call.
-3. **If LinkedIn is ever re-added**, replace JobSpy's LinkedIn path with a small direct fetch (explicit `start` steps of 10, stop on a short page, no retry on 429, 24 h windows).
+2. **LinkedIn is required (your decision), so solving its IP problem is the gate for Phase 1.** See section 12.
+3. **For any direct LinkedIn fetch** (plan B in section 12), replace JobSpy's LinkedIn path with a small direct fetch (explicit `start` steps of 10, stop on a short page, no retry on 429, 24 h windows).
 4. **Indeed poll = one OR query over 48 h plus a keyword-free canary.** No `location` parameter.
 5. **The 30-day seed must be sliced** (for example 7-day slices): a single 30-day Morocco-wide window exceeds the 300-row cap.
 6. **The adapter reads JobSpy's logs.** A 429 line marks the poll degraded while keeping the rows.
@@ -141,6 +141,27 @@ Not measured. See the end for the probe. The saved job-radar page confirms the c
 If the logs end with `HR filters found: 0`, I will give you one filter ID to put in a variable called `REKRUTE_FILTERS` for a second pass.
 
 **If you still can, paste the rest of the Indeed log from the first deployment** (the lines after `S1_720h`, and the `SUMMARY` block). Railway keeps old deployments under Deployments. Not blocking: every Indeed request in your paste returned 200.
+
+## 12. LinkedIn: the path to a working source
+
+You said LinkedIn is the source that matters: its own push alerts reach you hours late, and the tool exists to see a posting within minutes. The block is the problem to solve first.
+
+**Why it is blocked.** The 429 on Railway's first request and on the sandbox's third request is consistent with what scraper vendors report: LinkedIn refuses cloud/datacenter IP ranges, so slowing our requests down would not help. (Vendor claims, not independently tested.)
+
+| Option | Delay after a posting appears | Cost | Main risk | View |
+|---|---|---|---|---|
+| **A. Hosted scraper called from Railway** (Apify `practicaltools/linkedin-jobs`, which uses residential proxies on its side) | polling interval (10 to 15 min) + LinkedIn's indexing lag + run time: roughly 10 to 20 min | about $2 to $6 a month at the listed $0.001 per job (estimate) | the actor is small (44 monthly users) and can break; same terms exposure as any scraping, which you accepted | **Recommended. Test first (S13).** |
+| **B. Your own device on a home connection** (old Android phone with Termux, Raspberry Pi, mini PC), polling LinkedIn directly | polling interval (5 to 10 min is possible) + indexing lag | $0 to about $50 once | needs a device and a reliable home connection and power | Best long-term fallback. You said you have no machine. |
+| C. Our own scraper through a rented residential proxy | as A | a proxy subscription plus our maintenance | same as A with more work for us | Not recommended: A without the convenience. |
+| D. A logged-in LinkedIn session from Railway | as A | none | can get your own account restricted, and still comes from a flagged IP | Rejected. |
+| E. LinkedIn's own alerts | hours, in your experience (LinkedIn's help page lists daily or weekly) | none | too slow | Keep on as a safety net. |
+| F. Hourly-refreshed job feeds | an hour or more | varies | too slow for the goal | Rejected. |
+
+**S13, the next step (not run yet).** From a session that has your Apify token, run the actor for `ressources humaines`, `recruteur`, `recruiter` and `talent acquisition`, location Morocco, past-hour and 24 h windows, 2 pages each, no descriptions, with total spend capped at $0.50. Report: jobs per query and window, the fields returned (and that none is personal data), run time, cost per run, and overlap with Indeed. **Pass** if past-hour Morocco HR jobs come back, a run takes under about 2 minutes, and the projected monthly cost stays under about $15. Then the Railway cron calls the actor every 10 to 15 minutes in working hours and the normal pipeline decides what is new.
+
+**What you do for S13:** create a free Apify account, copy its API token, and add it as `APIFY_TOKEN` in the cloud environment settings (Network secrets if your app offers it, otherwise an environment variable). Never paste it in chat. Start a new session in this repo afterwards: a new session is what picks the variable up.
+
+**An honest limit.** Whichever path works, the delay is the polling interval plus LinkedIn's own lag plus the run time. That is minutes, not seconds. It is still far ahead of hours.
 
 ## 11. Caveats
 
