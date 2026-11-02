@@ -153,6 +153,7 @@ class Fetcher:
         rec = {"url": url, "status": r.status_code, "bytes": len(r.content), "secs": round(time.time() - t0, 2),
                "server": r.headers.get("server"), "retry_after": r.headers.get("retry-after")}
         self.log.append(rec)
+        print(f"[rekrute] HTTP {r.status_code} {len(r.content)}B {url}", flush=True)
         challenge = r.status_code != 200 and "just a moment" in r.text[:2000].lower()
         if r.status_code in (401, 403, 429) or challenge:
             rec["body_head"] = r.text[:200]
@@ -170,8 +171,12 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=5.0)
     ap.add_argument("--max-requests", type=int, default=40)
     ap.add_argument("--max-pages-per-filter", type=int, default=15)
+    ap.add_argument("--filter", action="append", default=[], metavar="KIND=ID",
+                    help="walk this filter directly, e.g. positionId=12 (skips discovery if given)")
+    ap.add_argument("--base", default=BASE, help="testing only: point at a local mock server")
     ap.add_argument("--html-dir", default=None, help="optional: keep raw HTML pages here (not for committing)")
     a = ap.parse_args()
+    globals()["BASE"] = a.base.rstrip("/")
     f = Fetcher(a.delay, a.max_requests)
     today = date.today()
     cutoff = today - timedelta(days=30)
@@ -196,8 +201,8 @@ def main() -> int:
     cands = hr_candidates(res["filters"]) if res["filters"] else []
 
     # 2. no HR id visible yet: widen the label harvest over a few more unfiltered pages
-    extra = 3
-    while not any(STRICT_HR.search(c[2]) for c in cands) and extra < 9 and not f.stopped:
+    extra = 2
+    while not a.filter and not any(STRICT_HR.search(c[2]) for c in cands) and extra < 9 and not f.stopped:
         extra += 1
         html = f.get(f"{BASE}/offres.html?s=1&p={extra}&o=1")
         if html is None:
@@ -212,6 +217,8 @@ def main() -> int:
 
     # 3. walk the HR-filtered listing, newest first as far as `o=1` allows
     chosen = [(k, i, lab) for k, i, lab in cands if STRICT_HR.search(lab)][:3]
+    if a.filter:
+        chosen = [(x.split("=")[0], x.split("=")[1], "manual") for x in a.filter if "=" in x]
     for kind, fid, lab in chosen:
         pages = []
         for p in range(1, a.max_pages_per_filter + 1):

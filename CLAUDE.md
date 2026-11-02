@@ -9,7 +9,7 @@ Personal job-search tool for one user. It polls job boards several times a day f
 - Cadence: at least 5 polls a day. Exact schedule set after the spike.
 - Alerts: Telegram, as soon as a never-seen posting appears. Latency = polling interval + the board's own lag. Never promise minute-level alerts, in docs or in messages.
 - Sources: Rekrute, Indeed (Morocco), LinkedIn guest endpoint (no login). The user accepted the terms risk for all three as a personal tool (decisions.md). Emploi.ma and Dreamjob stay optional, only if a spike shows value.
-- Host: Railway (the user's existing account), provisionally. Confirmed after the spike and a check on Railway's real egress IP.
+- Host: Railway (user's account, Pro plan). Confirmed for Indeed from Railway's egress IP. LinkedIn's guest endpoint refused Railway on the first request (and the sandbox on the third), so LinkedIn is proposed out of v1 and the user decides (decisions.md).
 
 ## Principles
 1. **Company level only.** Never store, log or send recruiter names, emails, phone numbers or other personal data. JobSpy's `emails` field is dropped in the adapter. Job descriptions are free text that routinely carries recruiter contact details, so they are not persisted either (DB or snapshot). Adapters keep an allowlist of fields, not a denylist (see decisions.md).
@@ -34,7 +34,7 @@ Personal job-search tool for one user. It polls job boards several times a day f
 ## Phase gates (stop for user approval at each)
 0 Spike (findings only, in `docs/spike.md`; throwaway probes live in `spike/`, nothing imports them, no pipeline code) -> 1 Skeleton, SQLite, one source, the Telegram notifier, silent seeding -> 2 The other two sources and cross-source dedupe -> 3 Scheduling on the chosen host, health checks, runbook.
 
-**Current: Phase 0, spike run. Indeed is measured (all HTTP 200). LinkedIn stopped at a 429 from the sandbox IP. Rekrute (run by the user) and the Railway-IP run (S12) are pending. Findings in `docs/spike.md`. No production code; do not write any before the spike is approved.**
+**Current: Phase 0, spike run. Indeed works from the sandbox and from Railway. LinkedIn is refused from both. Rekrute is waiting for the Railway probe the user deploys (docs/spike.md section 10). No production code; do not write any before the spike is approved.**
 
 ## Layout (target, created from Phase 1)
 `config/` (search, sources, schedule, notify yaml) · `src/<package>/{sources,pipeline,storage,notify}` · `tests/fixtures` (trimmed saved records, no emails, no descriptions) · `data/` (gitignored locally; on Railway the SQLite file and snapshots live on a mounted volume) · `docs/` · `spike/` (throwaway)

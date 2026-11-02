@@ -2,7 +2,7 @@
 
 Run on 2026-11-02 (a Monday), about 12:10 to 12:16 UTC, from the cloud sandbox (a datacenter IP), `TZ=Africa/Casablanca`, JobSpy 1.1.82, honest delays. Raw allowlisted results are in `spike/results/sandbox-2026-11-02/` (no descriptions, no emails, no phone numbers: checked by grep). Probe code is in `spike/` and is throwaway.
 
-**The spike is not finished.** Indeed is fully measured. LinkedIn stopped at the first 429 after two good requests, as the stop rule requires. Rekrute has not run: its robots.txt names Claude's agents, so you run that probe (instructions at the end). Everything below says which of these it rests on.
+**The spike is not finished.** Indeed is measured, from the sandbox and (partly) from Railway. LinkedIn is refused from both: a 429 on the third request from the sandbox, and a 429 on the **first** request from Railway. Rekrute has not run: its robots.txt names Claude's agents, and you have no machine, so it runs as a Railway service you control (section 10). Everything below says which of these it rests on.
 
 ## 1. What ran
 
@@ -10,8 +10,9 @@ Run on 2026-11-02 (a Monday), about 12:10 to 12:16 UTC, from the cloud sandbox (
 |---|---|---|---|
 | Indeed via JobSpy | 16 | 34 (60) | All HTTP 200. No block, no error, stop rule never triggered. |
 | LinkedIn via JobSpy | 1 of 10 planned | 3 (30) | Requests 1 and 2 returned 200; request 3 returned **429**. Stopped. 17 rows from that one query. |
-| Rekrute | 0 | 0 (40) | Not run by Claude. Probe is ready for you. |
-| Railway egress (S12) | 0 | 0 | Not run. Needs you to deploy once. |
+| LinkedIn from Railway (S12) | 1 of 10 planned | 1 (30) | The **first** request returned 429. 0 rows. Stopped. |
+| Indeed from Railway (S12) | 4 of 16 seen | 10 seen (60) | HTTP 200 on every request in the pasted log, which ends after the 300-row `S1_720h` query. The rest of that log has not reached me. |
+| Rekrute | 0 | 0 (40) | Not run yet. It now runs as a Railway service (section 10). |
 
 ## 2. Volume (Morocco-wide, HR titles)
 
@@ -87,7 +88,8 @@ Not measured. See the end for the probe. The saved job-radar page confirms the c
 - The 429 body is a 24.6 KB HTML interstitial (a `meta refresh` plus obfuscated JavaScript). There is no `Retry-After` header.
 - JobSpy logs `ERROR 429 Response - Blocked by LinkedIn for too many requests` and **returns the 17 rows it already had, with no exception.** The adapter must read that log line, treat the poll as degraded, and still ingest the rows.
 - JobSpy's own LinkedIn session retries 429 and 5xx up to 3 times with backoff inside urllib3. The probe disabled that to follow the stop rule. In production it would stall a cron run for minutes after a block unless it is turned off.
-- **This is a lower bound.** The IP is a datacenter IP and may already be flagged. job-radar was not rate-limited from a sandbox on 2026-09-30. Railway is the same class of IP, so whether LinkedIn works there is open. S12 decides it.
+- **It is not only this sandbox.** From Railway (S12) the **first** request returned 429 with no rows, so LinkedIn's guest endpoint refused both datacenter IPs I could reach. job-radar was not rate-limited from a sandbox on 2026-09-30, so either LinkedIn has tightened since or these IP ranges are flagged. Railway Pro offers a static outbound IP, but it is shared with other customers, so I do not expect it to help and I have not tried it.
+- **Indeed from Railway:** the same results as the sandbox on the queries I could see (5 rows for 24 h, 74 for 7 days, 300 for the capped 30-day query), all HTTP 200. Railway is usable for Indeed.
 
 ## 7. Poll budget and schedule (estimates, to be confirmed by S12 and Rekrute)
 
@@ -120,32 +122,25 @@ Not measured. See the end for the probe. The saved job-radar page confirms the c
 
 ## 9. Decisions proposed for the log (not yet logged as decided)
 
-1. **Phase 1 starts with Indeed.** It is the only source proven from this IP. LinkedIn and Rekrute follow once measured.
-2. **LinkedIn is conditional on S12.** If Railway is also blocked, options are running only the LinkedIn poll from a home machine, or dropping LinkedIn from v1.
-3. **Replace JobSpy for LinkedIn with a small direct fetch** (explicit `start` steps of 10, stop on a short page, no retry on 429, narrow windows). Subject to S12.
+1. **Phase 1 starts with Indeed.** It is the only source proven from a datacenter IP, Railway included.
+2. **LinkedIn is out of v1 unless you decide otherwise.** Railway refuses it on the first request. Options: (a) leave it out, and add it later if you ever have a non-datacenter IP; (b) switch on LinkedIn's own job alert for "Human Resources" in Morocco in the LinkedIn app, which needs no engineering and already pushes to your phone; (c) a paid residential proxy through JobSpy's `proxies` setting. I would not build (c): it is a way around LinkedIn's block, on top of a robots.txt that already disallows the endpoint, and it adds a monthly cost. Your call.
+3. **If LinkedIn is ever re-added**, replace JobSpy's LinkedIn path with a small direct fetch (explicit `start` steps of 10, stop on a short page, no retry on 429, 24 h windows).
 4. **Indeed poll = one OR query over 48 h plus a keyword-free canary.** No `location` parameter.
 5. **The 30-day seed must be sliced** (for example 7-day slices): a single 30-day Morocco-wide window exceeds the 300-row cap.
 6. **The adapter reads JobSpy's logs.** A 429 line marks the poll degraded while keeping the rows.
 
 ## 10. What I need from you to finish the spike
 
-**A. Run the Rekrute probe** (I do not fetch `/offres.html`; see decisions.md):
+**You have no machine, so Rekrute runs on Railway, in the service you already created.** I pushed an updated probe. It runs **only Rekrute** (LinkedIn is not hit again), then serves `rekrute.json` for one hour so you do not have to copy logs.
 
-```bash
-pip install requests beautifulsoup4
-python spike/probe_rekrute.py
-```
+1. Railway should redeploy the service by itself when it sees the new commit on `main`. If it does not, press Redeploy. Leave the variable `RAILWAY_DOCKERFILE_PATH=spike/Dockerfile` as it is.
+2. In the service, open Settings, then Networking, then **Generate Domain** (choose port 8080 if Railway asks).
+3. Watch the deploy logs. About 25 to 40 `[rekrute] HTTP ...` lines appear, 5 seconds apart, then `==== DONE ====`. Send me the domain (for example `https://something.up.railway.app/rekrute.json`), or paste the log lines if the domain does not work.
+4. Delete the service afterwards. The server stops itself after an hour either way.
 
-It writes `spike/results/rekrute.json` (about 25 to 40 requests, 5 s apart, stops at the first 401/403/429). Commit and push that file to this repo, or send it to me.
+If the logs end with `HR filters found: 0`, I will give you one filter ID to put in a variable called `REKRUTE_FILTERS` for a second pass.
 
-**B. Run the Indeed and LinkedIn probes on Railway (S12)**, the real egress IP, with the same code. This is a throwaway one-shot service:
-
-1. In Railway, add a new service from this repo (`zakariaamoukhliss/hr-job-alerts`, branch `main`).
-2. Set the variable `RAILWAY_DOCKERFILE_PATH` to `spike/Dockerfile`, and deploy.
-3. Open the deploy logs. LinkedIn runs first, then Indeed. Each query prints one line such as `[linkedin] S6_24h_ressources_humaines: 17 rows, 3 requests, statuses=['200', '200', '429']`. Copy those lines, and the `SUMMARY` block at the end, and send them to me. No file is needed.
-4. Delete the service when done. It idles for an hour and then exits; it does not restart.
-
-LinkedIn tells us whether Railway is usable for it. The Dockerfile build has not been tested here (no Docker in this sandbox), so tell me if the build fails and I will fix it. Then I update this file and stop for your Phase 1 approval.
+**If you still can, paste the rest of the Indeed log from the first deployment** (the lines after `S1_720h`, and the `SUMMARY` block). Railway keeps old deployments under Deployments. Not blocking: every Indeed request in your paste returned 200.
 
 ## 11. Caveats
 

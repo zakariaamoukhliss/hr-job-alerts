@@ -108,14 +108,17 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 2026-11-02 | Verified | LinkedIn rows in a 24 h window have `date_posted` = None (17 of 17) and 6 of 17 have an empty location. Location strings mix city, region and district labels. | `first_seen` again; and a LinkedIn city rule for v2 needs a region list and aliases. |
 | 2026-11-02 | Verified (source) | JobSpy's LinkedIn session retries 429 and 5xx up to 3 times with backoff inside urllib3. The probe turned it off. | In production a block would stall a cron run for minutes unless the retry is disabled. |
 | 2026-11-02 | Verified | Draft title rules were wrong twice: they matched public-sector "Concours de Recrutement d'un ..." notices, and missed "Responsable ressources humaine" and "People Strategy" titles. Fixed in `spike/common.py`. Search-term precision is low because Indeed also matches descriptions (HR-title share: `recruteur` 12%, `chargé de formation` 12%, `chargé de recrutement` 44%, `ressources humaines` 7 d 66%). | The title filter is mandatory; carry the fixed rules into config. |
-| 2026-11-02 | Verified | Not measured: LinkedIn volume, overlap and canary (blocked), Rekrute (not run by Claude), Railway's real IP. | The spike is not finished; see OPEN. |
+| 2026-11-02 | Verified | Railway (S12): LinkedIn through JobSpy returned 429 on the **first** request, 0 rows. Indeed from Railway returned HTTP 200 on every request in the (partial) log, with the same row counts as the sandbox (5 / 74 / 300). | Railway works for Indeed. LinkedIn's guest endpoint refuses both datacenter IPs tried. |
+| 2026-11-02 | User | Railway plan: Pro. The user has no machine of their own. | Pro gives a static outbound IP (shared, per forum reports), a larger volume cap and $20 of included usage. There is no home-machine option, so Rekrute probing moves to Railway and LinkedIn cannot be run from a residential IP. |
+| 2026-11-02 | Verified | Not measured: LinkedIn volume, overlap and canary (blocked), Rekrute (waiting for the Railway run), the rest of the Indeed Railway log. | The spike is not finished; see OPEN. |
 
 ## Proposed after the spike (to be approved with the spike)
 
 | Date | Status | Decision | Why |
 |---|---|---|---|
-| 2026-11-02 | Proposed | Phase 1 builds Indeed first. LinkedIn and Rekrute follow once measured. | Indeed is the only source proven from a datacenter IP, and it already gives about 10 postings a day. |
-| 2026-11-02 | Proposed | LinkedIn is conditional on the Railway run (S12). If Railway is blocked: run only the LinkedIn poll from a home machine, or drop LinkedIn from v1. If it works: replace JobSpy for LinkedIn with a small direct fetch (explicit `start` steps of 10, stop on a short page, no retry on 429, 24 h windows). | JobSpy's LinkedIn path skips results, wastes a trailing request and retries into a block. |
+| 2026-11-02 | Proposed | Phase 1 builds Indeed first. Rekrute follows once measured. | Indeed is the only source proven from a datacenter IP (Railway included), and it already gives about 10 postings a day. |
+| 2026-11-02 | Proposed | LinkedIn is out of v1 unless the user decides otherwise (Railway returned 429 on the first request; the sandbox on the third). Options for the user: leave it out; use LinkedIn's own job alert in the app; a paid residential proxy through JobSpy's `proxies` setting, which I do not propose to build because it works around a block on an endpoint whose robots.txt already disallows it. If LinkedIn is ever re-added, replace JobSpy's LinkedIn path with a small direct fetch (explicit `start` steps of 10, stop on a short page, no retry on 429, 24 h windows). | JobSpy's LinkedIn path skips results, wastes a trailing request and retries into a block, and the IP class is refused anyway. |
+| 2026-11-02 | Proposed | The Rekrute probe runs as the one-shot Railway service (`spike/railway_entry.sh`, `PROBES` defaults to rekrute, optional `REKRUTE_FILTERS`). It serves its allowlisted result file on a generated domain for one hour, then stops. The user deploys and deletes it; Claude fetches only that result file, never rekrute.com. | The user has no machine, and the Rekrute rule (Claude does not fetch `/offres.html`) still holds. |
 | 2026-11-02 | Proposed | Indeed poll: one OR query over 48 h, no `location`, plus a keyword-free 24 h canary request. | Measured cost: about 3 + 1 requests per poll, 81% recall for the OR query. |
 | 2026-11-02 | Proposed | The 30-day seed is sliced, for example into 7-day windows per source. | A single 30-day Morocco-wide window exceeds the 300-row cap. |
 | 2026-11-02 | Proposed | The adapter runs JobSpy at `verbose=2`, reads its log, and marks a poll degraded on a 429 or other status line while still ingesting the rows it got. | JobSpy hides blocks inside partial results. |
@@ -155,10 +158,11 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 2 | ~~Allow the four domains.~~ Done: network access is Full. | User | Nothing. |
 | 3 | ~~Approve the spike plan.~~ Done (go given 2026-11-02). | User | Nothing. |
 | 4 | Create the Telegram bot with BotFather. Keep the token and chat id private: they go into Railway variables and `.env`, never into chat or git. | User | The Phase 1 notifier test. |
-| 5 | Say which Railway plan the account is on (Free, Hobby, Pro). | User | Volume size cap and included credit. |
+| 5 | ~~Say which Railway plan.~~ Done: Pro. | User | Nothing. |
 | 6 | Confirm the reading of "all job offers" (no employer filtering). | User | The title rules. |
-| 7 | Whether a Railway cron service can mount a volume, and whether Railway's egress IP is tolerated by LinkedIn and Indeed. | Tested (S12, Phase 3) | Choosing between cron and an always-on service; confirming the host. |
+| 7 | Whether a Railway cron service can mount a volume. (Egress is answered: Indeed works, LinkedIn is refused.) | Tested in Phase 3 | Choosing between cron and an always-on service. |
 | 8 | Push-or-digest policy per HR family. | Decided from the spike's per-family volume | Notifier behaviour in Phase 1. |
-| 9 | Run the Rekrute probe: `pip install requests beautifulsoup4` then `python spike/probe_rekrute.py`, and commit or send `spike/results/rekrute.json`. | User | Rekrute volume, HR filter IDs, sort order, overlap. |
-| 10 | Run the Indeed and LinkedIn probes on Railway (S12): add a service from this repo with `RAILWAY_DOCKERFILE_PATH=spike/Dockerfile`, read the deploy logs, send me the printed lines, delete the service. Steps in `docs/spike.md` section 10. | User | Whether Railway's IP can use LinkedIn at all. |
+| 9 | Run the Rekrute probe on Railway: let the service redeploy from `main`, generate a domain, send me the URL (or the log lines). Steps in `docs/spike.md` section 10. | User | Rekrute volume, HR filter IDs, sort order, overlap. |
+| 10 | ~~Run the Railway probe.~~ Done for LinkedIn (429 on the first request). Indeed log arrived partial; the rest is nice to have. | User | Nothing blocking. |
 | 11 | Approve the spike findings and the proposals above, to start Phase 1. | User | Phase 1. |
+| 12 | Decide LinkedIn: leave it out of v1 (recommended), rely on LinkedIn's own job alert in the app, or other. | User | Scope of Phase 1 and 2. |
