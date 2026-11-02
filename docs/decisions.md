@@ -137,11 +137,24 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 2026-11-02 | Verified | LinkedIn Morocco, 24 h window: 24 unique jobs across five terms, 9 with an HR title, none of the 9 found on Indeed. One OR query found 7 of the 9. | LinkedIn is mostly different jobs from Indeed; use several focused queries, not one OR query. |
 | 2026-11-02 | Verified | `maxTotalChargeUsd` as a run parameter was accepted on every run. Apify Free plan: $5 a month, hard stop when used up. | Per-run spend cap, and the failure mode to watch. |
 
+## Answers, second round (user, 2026-11-02) and Rekrute result
+
+| Date | Status | Decision / finding | Why / consequence |
+|---|---|---|---|
+| 2026-11-02 | User | Approved the Apify hosted actor as the LinkedIn path. | OPEN 15 closed. |
+| 2026-11-02 | User | Poll LinkedIn as often as possible while staying under $10 a month in total for the whole solution. | Cost depends on window divided by interval, not on how often we poll (see spike.md section 13). |
+| 2026-11-02 | User | "Whatever gets us more results faster." | Read as: push every HR-title posting individually, no digest, LinkedIn first, and prefer recall. Revisit if the volume is too much. |
+| 2026-11-02 | Verified | Apify Free plan is a hard $5 a month; the next plan is $19, above the user's $10. Railway Pro includes $20 of usage and is already paid. | The practical limit is about $4.50 a month of Apify spend. |
+| 2026-11-02 | Verified | Rekrute from Railway with the honest user agent: HTTP 403 on the first request (14-byte body); stop rule fired; 0 cards. | Rekrute is not reachable the way the probe tried. Cause (IP, user agent or both) unknown. |
+| 2026-11-02 | Proposed | Rekrute moves to Phase 2. No retry with a browser user agent unless the user decides so; the option I would test first is a hosted Rekrute actor on Apify (one exists from about $0.70 per 1,000 jobs), with the same cheap test as S13. | A browser user agent is a way around a refusal on a site whose robots.txt names Claude's agents. A hosted actor needs no scraping from us and costs cents to test. |
+| 2026-11-02 | Verified | Cost model: Apify bills $0.001 per returned job and nothing for an empty run. Monthly cost is about 26 x jobs per day x 1.3 x (window / poll interval) x $0.001. At 30 jobs a day: 30 min window with 10 min polls is $3.04, 60 min window with 5 min polls is $12.17. | Window length, not frequency, drives the cost. |
+| 2026-11-02 | Proposed | Phase 1 LinkedIn defaults, all config: fast poll every 10 min in active hours (07:00 to 22:00, Mon to Sat) with a 30 min window; audit sweep every 6 h with an 8 h window, whose finds are "late catches"; record the age LinkedIn shows at first sight to measure LinkedIn's delay; tighten window and interval (to 5 min) once the delay is known; spend guard: slow to 30 min polling above $4.00 of Apify spend a month, stop and alert at $4.50. | Fastest polling the $5 Free-plan cap allows, with a safety net for the unknown delay. |
+
 ## Proposed after the spike (to be approved with the spike)
 
 | Date | Status | Decision | Why |
 |---|---|---|---|
-| 2026-11-02 | Proposed | **Phase 1 builds LinkedIn first, through the hosted actor, then Indeed.** A Railway cron fires every 5 minutes; the app decides whether a poll is due (working hours, Africa/Casablanca). Each poll makes 3 focused calls (`ressources humaines`; `recruteur OR recruiter OR "talent acquisition" OR sourcer`; `RH OR HR OR paie OR "assistant RH"`) with `sortBy=DD`, `maxPages=1` (2 if a page comes back full), a window of about twice the poll interval via `linkedinParams.f_TPR`, `fetchDescription=false`, the residential proxy block, and a per-run `maxTotalChargeUsd`. Use the synchronous endpoint that returns the dataset items. | Measured: 9 to 20 s per run, $0.001 per job. The windows keep the cost near $2 to $4 a month. |
+| 2026-11-02 | Proposed | **Phase 1 builds LinkedIn first, through the hosted actor, then Indeed.** A Railway cron fires every 5 minutes; the app decides whether a poll is due (active hours, Africa/Casablanca; fast poll every 10 minutes). Each poll makes 3 focused calls (`ressources humaines`; `recruteur OR recruiter OR "talent acquisition" OR sourcer`; `RH OR HR OR paie OR "assistant RH"`) with `sortBy=DD`, `maxPages=1` (2 if a page comes back full), a window from config (default 30 minutes) via `linkedinParams.f_TPR` plus a 6-hourly audit sweep, `fetchDescription=false`, the residential proxy block, and a per-run `maxTotalChargeUsd`. Use the synchronous endpoint that returns the dataset items. | Measured: 9 to 20 s per run, $0.001 per job. The windows keep the cost near $2 to $4 a month. |
 | 2026-11-02 | Proposed | LinkedIn failure handling: a run that fails, times out or cannot start (including an exhausted Free-plan credit) is a loud Telegram alert, throttled; a keyword canary (for example `manager`, 24 h, expecting at least 5 jobs) runs a couple of times a day; the Apify usage API is read daily and warns at 80% of the plan; the run's `pricingInfo` is logged so a price change is visible. | JobSpy-style silent emptiness is the failure mode to avoid. A third party can fail or reprice without telling us. |
 | 2026-11-02 | Proposed | Keep a second Apify LinkedIn actor with the same input shape in config as a fallback, and plan B (own device on a home connection) on the list. | One small actor is a single point of failure. |
 | 2026-11-02 | Proposed | Phase 1 measures LinkedIn's own lag: record each job's `first_seen` and compare it with the "posted N minutes ago" text where the source gives one. Until measured, no latency figure is promised. | The part of the delay I could not measure. |
@@ -152,7 +165,7 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 2026-11-02 | Proposed | Indeed poll: one OR query over 48 h, no `location`, plus a keyword-free 24 h canary request. | Measured cost: about 3 + 1 requests per poll, 81% recall for the OR query. |
 | 2026-11-02 | Proposed | The 30-day seed is sliced, for example into 7-day windows per source. | A single 30-day Morocco-wide window exceeds the 300-row cap. |
 | 2026-11-02 | Proposed | The adapter runs JobSpy at `verbose=2`, reads its log, and marks a poll degraded on a 429 or other status line while still ingesting the rows it got. | JobSpy hides blocks inside partial results. |
-| 2026-11-02 | Proposed | Alerts: push core recruiter, recruitment support, sourcing, HRBP and HR management individually; send generalist/admin, payroll, training and other HR as a digest. Provisional. | Indeed alone gave about 3 to 5 pushes a day plus a digest of 8 to 12. LinkedIn adds about 9 HR-title jobs a day and, in 24 h, no real core recruiter role. Because speed is the whole point on LinkedIn, consider pushing every LinkedIn HR-title job individually and digesting only Indeed's lower families. To decide with the user. |
+| 2026-11-02 | Proposed | (Superseded by the user's "whatever gets us more results faster".) Original: push core families individually and digest the rest. | Now: every HR-title posting is pushed individually with its family label. |
 | 2026-11-02 | Proposed | Schedule (Africa/Casablanca): weekdays 08:30, 10:30, 12:30, 14:30, 16:30, 18:30; Saturday 10:30 and 15:30; Sunday none. | At least 5 polls on weekdays. A guess until `first_seen` data exists. |
 
 ## Proposed design, challenged by the spike
@@ -192,11 +205,15 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 6 | Confirm the reading of "all job offers" (no employer filtering). | User | The title rules. |
 | 7 | Whether a Railway cron service can mount a volume. (Egress is answered: Indeed works, LinkedIn is refused.) | Tested in Phase 3 | Choosing between cron and an always-on service. |
 | 8 | Push-or-digest policy per HR family. | Decided from the spike's per-family volume | Notifier behaviour in Phase 1. |
-| 9 | Run the Rekrute probe on Railway: let the service redeploy from `main`, generate a domain, send me the URL (or the log lines). Steps in `docs/spike.md` section 10. | User | Rekrute volume, HR filter IDs, sort order, overlap. |
+| 9 | ~~Run the Rekrute probe.~~ Done: HTTP 403 on the first request. | User | Nothing. |
 | 10 | ~~Run the Railway probe.~~ Done for LinkedIn (429 on the first request). Indeed log arrived partial; the rest is nice to have. | User | Nothing blocking. |
 | 11 | Approve the spike findings and the proposals above, to start Phase 1. | User | Phase 1. |
 | 12 | ~~Decide LinkedIn.~~ Decided: LinkedIn is required. Open: which path (S13 hosted-scraper test recommended, plan B an own-IP device). | User | Phase 1 scope. |
 | 13 | ~~For S13: Apify token.~~ Done: `APIFY_TOKEN` is set and tested. | User | Nothing. |
 | 14 | Is there any device you could leave on at home? Only needed as plan B now. | User | Plan B for LinkedIn. |
-| 15 | Approve the Apify actor as the LinkedIn path, with an expected cost of about $2 to $4 a month (Free plan covers it; Starter is $19 if it ever outgrows $5). | User | Phase 1 LinkedIn source. |
-| 16 | Poll cadence for LinkedIn: every 5 minutes (my suggestion, same cost) or every 10. And whether every LinkedIn HR-title job should be pushed individually. | User | Schedule and notifier. |
+| 15 | ~~Approve Apify.~~ Done. | User | Nothing. |
+| 16 | ~~Cadence and push policy.~~ Done: as often as the budget allows (defaults in spike.md section 13); push everything individually. | User | Nothing. |
+| 17 | Rekrute: defer to Phase 2 and test a hosted actor (my recommendation), retry with a browser user agent (what job-radar did), or drop it. | User | Phase 2 scope. |
+| 18 | Create the Telegram bot with BotFather and put the token and chat id in the cloud environment (Network secrets or variables named `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`) and, later, in Railway variables. Never in chat. Start a new session afterwards. | User | The Phase 1 notifier test. |
+| 19 | Delete the throwaway Rekrute probe service on Railway. | User | Nothing; stops it idling. |
+| 20 | Approve the spike findings and the Phase 1 proposal in spike.md section 13 (same as OPEN 11). | User | Phase 1. |

@@ -13,7 +13,7 @@ Run on 2026-11-02 (a Monday), about 12:10 to 12:16 UTC, from the cloud sandbox (
 | LinkedIn from Railway (S12) | 1 of 10 planned | 1 (30) | The **first** request returned 429. 0 rows. Stopped. |
 | Indeed from Railway (S12) | 4 of 16 seen | 10 seen (60) | HTTP 200 on every request in the pasted log, which ends after the 300-row `S1_720h` query. The rest of that log has not reached me. |
 | LinkedIn via a hosted scraper (S13, Apify) | 14 runs | 101 jobs, $0.10 | **Works.** No block on any run, every run SUCCEEDED, 9 to 70 s each. See section 12. |
-| Rekrute | 0 | 0 (40) | Not run yet. It now runs as a Railway service (section 10). |
+| Rekrute from Railway (your service) | 1 | 1 (40) | **HTTP 403** on the first request (14-byte body), with the honest user agent. Stop rule fired. 0 cards. |
 
 ## 2. Volume (Morocco-wide, HR titles)
 
@@ -72,7 +72,7 @@ Run on 2026-11-02 (a Monday), about 12:10 to 12:16 UTC, from the cloud sandbox (
 
 ## 5. Rekrute
 
-Not measured. See the end for the probe. The saved job-radar page confirms the card structure and that cards link to filter IDs (`sectorId`, `positionId`), but contains no HR filter and no sort control.
+**Not measured: Rekrute refused the probe.** From your Railway service, the first request to `/offres.html` returned HTTP 403 with a 14-byte body, using the honest user agent (`hr-job-alerts-spike/0.1`). The stop rule held and nothing else was sent. job-radar's recon on 2026-09-30 got HTTP 200 from a sandbox with a browser user agent, so the refusal is either the datacenter IP, the non-browser user agent, or both; I cannot tell which from one request. I did not retry with a browser user agent: that would be a way around the refusal on a site whose robots.txt names Claude's agents, and the decision is yours (see section 13). The HR filter IDs, the sort order and the volume remain unknown.
 
 ## 6. Block behaviour
 
@@ -130,18 +130,9 @@ Not measured. See the end for the probe. The saved job-radar page confirms the c
 5. **The 30-day seed must be sliced** (for example 7-day slices): a single 30-day Morocco-wide window exceeds the 300-row cap.
 6. **The adapter reads JobSpy's logs.** A 429 line marks the poll degraded while keeping the rows.
 
-## 10. What I need from you to finish the spike
+## 10. Rekrute probe on Railway (closed)
 
-**You have no machine, so Rekrute runs on Railway, in the service you already created.** I pushed an updated probe. It runs **only Rekrute** (LinkedIn is not hit again), then serves `rekrute.json` for one hour so you do not have to copy logs.
-
-1. Railway should redeploy the service by itself when it sees the new commit on `main`. If it does not, press Redeploy. Leave the variable `RAILWAY_DOCKERFILE_PATH=spike/Dockerfile` as it is.
-2. In the service, open Settings, then Networking, then **Generate Domain** (choose port 8080 if Railway asks).
-3. Watch the deploy logs. About 25 to 40 `[rekrute] HTTP ...` lines appear, 5 seconds apart, then `==== DONE ====`. Send me the domain (for example `https://something.up.railway.app/rekrute.json`), or paste the log lines if the domain does not work.
-4. Delete the service afterwards. The server stops itself after an hour either way.
-
-If the logs end with `HR filters found: 0`, I will give you one filter ID to put in a variable called `REKRUTE_FILTERS` for a second pass.
-
-**If you still can, paste the rest of the Indeed log from the first deployment** (the lines after `S1_720h`, and the `SUMMARY` block). Railway keeps old deployments under Deployments. Not blocking: every Indeed request in your paste returned 200.
+Run on 2026-11-02 by your Railway service: one request, HTTP 403, stopped. Nothing else is needed from that service; **delete it** so it does not sit there serving an empty result.
 
 ## 12. LinkedIn: the path to a working source
 
@@ -189,3 +180,30 @@ You said LinkedIn is the source that matters: its own push alerts reach you hour
 - `date_posted` buckets understate recency for relisted postings, as shown in section 8.
 - Title families are a draft; the sample titles per family are in `spike/results/sandbox-2026-11-02/analysis.md`.
 - Everything about LinkedIn volume, overlap and the canary is untested because of the 429.
+
+## 13. Conclusions and what Phase 1 would build
+
+**Sources.** LinkedIn works through the hosted actor (S13). Indeed works from the sandbox and Railway. Rekrute was refused from Railway on the first request, so it moves to Phase 2 behind a separate decision.
+
+**Your answers** (2026-11-02): Apify approved; poll LinkedIn as often as possible while staying under $10 a month in total; whatever gives more results faster.
+
+**What "as often as possible" really costs.** The actor bills only for jobs it returns ($0.001 each) and nothing for a run that returns nothing, so cost depends on how long the window is compared with the polling interval, not on how often we poll. A job is returned at every poll while it is inside the window. Estimated monthly Apify cost, assuming about 30 matching jobs a day (24 seen in one sample, rounded up), 1.3 for jobs matching more than one query, 26 polling days:
+
+| Window \ poll every | 5 min | 10 min | 15 min | 30 min |
+|---|---|---|---|---|
+| 15 min | $3.04 | $1.52 | $1.01 | $1.01 |
+| 30 min | $6.08 | $3.04 | $2.03 | $1.01 |
+| 60 min | $12.17 | $6.08 | $4.06 | $2.03 |
+
+**The limit that matters is LinkedIn's own delay, which I could not measure.** A job posted at time T shows up in search at T plus some delay. If the window is shorter than that delay plus the polling interval, the job is filtered out before we ever see it. I do not know the delay yet, so a short window is a gamble that Phase 1 removes by measuring.
+
+**Your budget.** Your Railway Pro plan already includes $20 of usage, so the poller adds about nothing there. Apify's Free plan stops hard at $5 a month and the next plan is $19, which is above your $10. So the practical limit is **about $4.50 a month of Apify spend**, not $10.
+
+**Proposed Phase 1 defaults (all in config):**
+1. **Fast poll** every 10 minutes during active hours (07:00 to 22:00 Casablanca time, Monday to Saturday, configurable): 3 focused queries, newest first, one page, window 30 minutes. Estimated about $3 a month.
+2. **Audit sweep** every 6 hours with an 8-hour window. Anything it finds that the fast poll missed is a "late catch": it is alerted, logged with how late it was, and tells us the window is too short. Estimated about $1.4 a month.
+3. **Measure the delay:** for each new job, record the age LinkedIn shows for it (from the actor's raw data) the first time we see it. After a few days this gives the real delay, and the window and interval can then be tightened, down to 5 minutes, at the same cost.
+4. **Spend guard:** read Apify's month-to-date usage on each cycle. Above $4.00, slow the fast poll to every 30 minutes. At $4.50, stop LinkedIn polling and send an alert. A per-run charge cap stays on every call.
+5. **Pushes:** every HR-title posting is pushed individually, with its family label, LinkedIn first. No digest. Roughly 15 to 20 pushes a day before duplicates are removed (LinkedIn about 9, Indeed about 10). Telegram's mute is the control if it is too much.
+
+**Phase 1 scope (proposal):** package skeleton and `config/*.yaml`; SQLite with idempotent ingest and silent `--seed`; the LinkedIn source (`fetch()` and a pure `parse()`, tested on the saved S13 data); the title rules and families from the spike; the Telegram notifier; a lock; the `status` command; and a first deployment on Railway (a 5-minute cron that lets the app decide, with the SQLite volume), because the tool is useless until it runs there. Indeed follows in the same phase or right after, as you prefer. Rekrute is Phase 2.

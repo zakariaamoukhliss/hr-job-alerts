@@ -7,7 +7,7 @@ Personal job-search tool for one user. It polls job boards several times a day f
 - Place: Morocco-wide. Postings outside Morocco are dropped (Rekrute lists other countries). The city is recorded on every posting when known, so narrowing to Casablanca in v2 is a config change. No remote or hybrid detection or classification. No worldwide or remote-only searches.
 - Employers and contracts: all. No staffing-agency filtering or tagging; all contract types, internships included.
 - Cadence: at least 5 polls a day. Exact schedule set after the spike.
-- Alerts: Telegram, as soon as a never-seen posting appears. Latency = polling interval + the board's own lag. Never promise minute-level alerts, in docs or in messages.
+- Alerts: Telegram, as soon as a never-seen posting appears. Every HR-title posting is pushed individually (user: whatever gets more results faster), no digest. Latency = polling interval + the board's own lag. Never promise minute-level alerts, in docs or in messages.
 - Sources: LinkedIn is the most important one (user: without it the tool is useless, because LinkedIn's own push alerts arrive hours late), then Indeed and Rekrute. LinkedIn's guest endpoint is refused from datacenter IPs, so LinkedIn is read through a hosted scraper (Apify actor `practicaltools/linkedin-jobs`, residential proxies on its side), which S13 showed works ($0.001 per job). Plan B is an own-IP device. Phase 1 builds LinkedIn first. The user accepted the terms risk for all three as a personal tool (decisions.md). Emploi.ma and Dreamjob stay optional, only if a spike shows value.
 - Host: Railway (user's account, Pro plan). Confirmed for Indeed from Railway's egress IP. LinkedIn's guest endpoint refused Railway on the first request (and the sandbox on the third), so LinkedIn goes through the hosted actor and is called from Railway (docs/spike.md section 12).
 
@@ -24,6 +24,7 @@ Personal job-search tool for one user. It polls job boards several times a day f
 - Respect robots.txt and terms by default. A source whose robots.txt disallows our access runs only under a per-source override that the user has logged in decisions.md with the exact robots lines. Overrides on record: Indeed (apis host) and LinkedIn (guest endpoint). Claude does not fetch Rekrute's `/offres.html` itself, because that robots.txt names Claude's agents; the user runs Rekrute probes.
 - Rate-limit with delays and retries, and stay small. On 401/403/429, stop that source for the run; do not hammer.
 - Store only what is needed.
+- Spend: Apify spend stays under about $4.50 a month (the Free plan stops hard at $5; the user's total budget is $10). A per-run charge cap on every call, a month-to-date check each cycle, and slow-down then stop-and-alert thresholds (decisions.md).
 - Pin `python-jobspy==1.1.82`. Changing the pin needs a row in decisions.md.
 - `--seed` fills the DB silently, with no alerts. It is also how a source added later is introduced, so a new source never floods the phone with old postings.
 - Anonymous employers ("confidentiel", no company) are never merged across sources.
@@ -34,7 +35,7 @@ Personal job-search tool for one user. It polls job boards several times a day f
 ## Phase gates (stop for user approval at each)
 0 Spike (findings only, in `docs/spike.md`; throwaway probes live in `spike/`, nothing imports them, no pipeline code) -> 1 Skeleton, SQLite, one source, the Telegram notifier, silent seeding -> 2 The other two sources and cross-source dedupe -> 3 Scheduling on the chosen host, health checks, runbook.
 
-**Current: Phase 0, spike essentially done. Indeed works from the sandbox and Railway. LinkedIn works through the hosted Apify actor (S13: 14 runs, $0.10, no block). Rekrute is still waiting for the Railway probe the user deploys (docs/spike.md section 10). Waiting for the user's approval of the Apify path and cadence (decisions.md OPEN 15, 16) and of the spike findings (OPEN 11). No production code; do not write any before the spike is approved.**
+**Current: Phase 0, spike finished and waiting for the user's approval of the findings and the Phase 1 proposal (docs/spike.md section 13, decisions.md OPEN 20). LinkedIn works through the hosted Apify actor (approved), Indeed works, Rekrute was refused (HTTP 403) and moves to Phase 2. No production code; do not write any before the spike is approved.**
 
 ## Layout (target, created from Phase 1)
 `config/` (search, sources, schedule, notify yaml) · `src/<package>/{sources,pipeline,storage,notify}` · `tests/fixtures` (trimmed saved records, no emails, no descriptions) · `data/` (gitignored locally; on Railway the SQLite file and snapshots live on a mounted volume) · `docs/` · `spike/` (throwaway)
