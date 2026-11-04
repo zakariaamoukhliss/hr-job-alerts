@@ -11,11 +11,26 @@ CASES = [
     ("Responsable ressources humaine", "hr_management"), ("Assistante RH", "hr_generalist_admin"), ("Stage RH", "hr_generalist_admin"),
     ("Employer Branding Manager", "other_hr"), ("Stagiaire PFE – People Strategy & Transformation", "other_hr"),
 ]
+# Real titles the first version dropped (15-day sweep, 2026-11-04, decisions.md): the widened rules must keep them.
+WIDENED = [
+    ("Recruitment & Training Lead", "core_recruiter"), ("Staffing specialist", "core_recruiter"),
+    ("Headhunter Maroc", "core_recruiter"), ("Chasseur de têtes - Executive Search", "core_recruiter"),
+    ("Talent Partner", "core_recruiter"), ("Talent Manager Senior", "other_hr"),
+    ("Talent & Career Development Specialis H/F", "other_hr"), ("Coordinateur de carrière/Coordinatrice de carrière", "other_hr"),
+    ("Learning Executive", "training"), ("Responsable Learning Factory", "training"), ("Conseiller formation", "training"),
+    ("Agent pointage", "hr_generalist_admin"), ("Gestionnaire paye", "payroll_benefits"), ("Compensation & Benefits Analyst", "payroll_benefits"),
+    ("Chef de projet SIRH - Technique (H/F)", "hr_systems"), ("HRIS Analyst", "hr_systems"), ("CHRO", "hr_management"),
+    ("Chargé marque employeur", "other_hr"), ("Juriste droit social", "other_hr"),
+]
 NOT_HR = ["Business Developer", "Comptable", "Responsable Logistique", "Formateur Anglais", "Please enter job title", "",
-          "Concours ENS Fès 2026 : Recrutement d'un Technicien", "Concours de Recrutement d'un Administrateur", "Recrutement massif centre d'appels"]
+          "Concours ENS Fès 2026 : Recrutement d'un Technicien", "Concours de Recrutement d'un Administrateur", "Recrutement massif centre d'appels",
+          # still out on purpose after the widening
+          "Recrutement de 20 conseillers clientèle", "Strategic Sourcing Manager", "Procurement Specialist", "Développeur ServiceNow HRSD (F/H)",
+          "Front Office Manager", "Hotel Manager", "General Accountant", "Local Occupational Health, Safety & Wellbeing Officer",
+          "Executive Office & Quality Manager"]
 
 
-@pytest.mark.parametrize("title,family", CASES)
+@pytest.mark.parametrize("title,family", CASES + WIDENED)
 def test_primary_family(titles, title, family):
     assert titles.classify(title)[0] == family
 

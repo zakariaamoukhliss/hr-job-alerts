@@ -19,6 +19,7 @@ exclude_title_patterns:
   - '\bconcours\b'
   - '\brecrutement d (?:un|une)\b'
   - '\brecrutement (?:massif|en masse)\b'
+  - '\brecrutements? (?:de|des) \d'   # "Recrutement de 20 conseillers": a mass-hiring ad for another role
 
 families:
   - name: recruitment_support
@@ -44,6 +45,15 @@ families:
       - '\brecrutement\b.{0,20}\b(?:rh|hr|ressources? humaines?)\b'
       - '^recrutement\b(?! d (?:un|une)\b)(?! massif)'
       - '\b(?:charge|chargee|consultants?|responsables?|specialistes?|gestionnaires?|attache|attachee)s?\b.{0,25}\brecrutement\b'
+      # Widened 2026-11-04 after the 15-day sweep (decisions.md): any recruitment/recruiting/staffing title counts,
+      # e.g. "Recruitment & Training Lead", "Staffing specialist". The exclude list above still removes hire ads.
+      - '\brecruit(?:ment|ing)\b'
+      - '\brecrutements?\b'
+      - '\bstaffing\b'
+      - '\bheadhunt\w*'
+      - '\bchasseu(?:r|se)s? de tetes?\b'
+      - '\bexecutive search\b'
+      - '\btalent (?:partner|advisor|scout)s?\b'
   - name: sourcing
     label: 'Sourcing'
     patterns:
@@ -65,13 +75,17 @@ families:
       - '\bc ?& ?b\b'
       - '\bcompensation (?:and|&) benefits\b'
       - '\bavantages sociaux\b'
+      - '\bpaye\b'
+      - '\btotal rewards?\b'
+      - '\b(?:compensation|rewards?) (?:analyst|manager|specialist|partner|consultant|expert|officer)s?\b'
   - name: training
     label: 'Training'
     patterns:
-      - '\b(?:charge|chargee|responsable|gestionnaire|coordinateur|coordinatrice|manager|specialist|assistant|assistante)s?\b.{0,20}\bformations?\b'
+      - '\b(?:charge|chargee|responsable|gestionnaire|coordinateur|coordinatrice|manager|specialist|assistant|assistante|conseiller|conseillere|ingenieur|referent|referente|officer|executive|lead|partner|consultant|consultante|expert)s?\b.{0,20}\bformations?\b'
       - '\bl ?& ?d\b'
       - '\blearning (?:and|&) development\b'
       - '\btraining (?:manager|specialist|coordinator)\b'
+      - '\blearning (?:executive|manager|specialist|partner|lead|coordinator|consultant|officer|factory)s?\b'
   - name: hr_management
     label: 'HR management'
     patterns:
@@ -82,6 +96,9 @@ families:
       - '\bhead of (?:hr|human resources|people)\b'
       - '\bhuman resources (?:manager|director|head)\b'
       - '\brrh\b'
+      - '\bchro\b'
+      - '\bchief (?:people|human resources|hr) officer\b'
+      - '\bvp (?:hr|people|human resources)\b'
   - name: hr_generalist_admin
     label: 'HR generalist / admin'
     patterns:
@@ -91,6 +108,16 @@ families:
       - '\badministration du personnel\b'
       - '\bstage.{0,15}\b(?:rh|ressources? humaines?)\b'
       - '\b(?:rh|ressources? humaines?)\b.{0,15}\bstage'
+      - '\bpointage\b'
+      - '\bgestion (?:administrative )?du personnel\b'
+      - '\bdossiers? (?:du )?personnel\b'
+  # HR systems roles (SIRH / HRIS). Kept as their own family so they can be told apart at a glance: many are IT
+  # consulting. Not included on purpose: bare HCM / HRSD / ServiceNow / SuccessFactors (developer and implementer roles).
+  - name: hr_systems
+    label: 'HR systems (SIRH)'
+    patterns:
+      - '\bsirh\b'
+      - '\bhris\b'
   - name: other_hr
     label: 'Other HR'
     patterns:
@@ -100,6 +127,19 @@ families:
       - '\bpeople (?:and|&) culture\b'
       - '\bpeople partner\b'
       - '\bpeople (?:strategy|operations|experience|team)\b'
+      - '\btalent\b.{0,25}\b(?:development|manager|management|specialist|lead|coordinator|officer|executive|director)s?\b'
+      - '\b(?:coordinat\w+|responsables?|charge\w*|managers?|specialists?|conseill\w+|advisors?) (?:de |du |en )?(?:carrieres?|careers?)\b'
+      - '\bcareer (?:development|management|coach\w*)\b'
+      - '\bgestion des (?:talents|carrieres|competences)\b'
+      - '\bgpec\b'
+      - '\bmarque employeur\b'
+      - '\bemployee (?:experience|relations|engagement|wellbeing|well being)\b'
+      - '\bexperience collaborateurs?\b'
+      - '\bqvt\b'
+      - '\bqualite de vie (?:au|et) travail\b'
+      - '\bcapital humain\b'
+      - '\bhuman capital\b'
+      - '\bdroit social\b'
       - '\bressources? humaines?\b'
       - '\bhuman resources\b'
       - '\brh\b'
