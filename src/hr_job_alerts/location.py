@@ -1,4 +1,4 @@
-"""Location strings from LinkedIn ('Casablanca, Casablanca-Settat, Morocco', 'Morocco', 'Casablanca-Settat, Morocco')."""
+"""Location strings from LinkedIn and Indeed ('Casablanca, Casablanca-Settat, Morocco', 'Morocco', 'Casablanca-Settat, Morocco')."""
 from __future__ import annotations
 
 import re
@@ -8,6 +8,9 @@ from .titles import fold
 
 _PREFIXES = re.compile(r"^(?:prefecture of|arrondissement de|arrondissement d|province of)\s+", re.I)
 _SUFFIXES = re.compile(r"\s+(?:metropolitan area|area|region)$", re.I)
+# Indeed puts the word "Remote" where the city should be (about 1% of rows). The location text keeps it, so alerts show what
+# the source says, but it is not a city: nothing is classified, the city column just does not hold a non-place.
+_NOT_A_CITY = {"remote", "hybrid"}
 
 
 @dataclass
@@ -38,4 +41,6 @@ def parse_location(loc: str | None, country_tokens: list[str], regions: list[str
         candidate = parts[0] if fold(parts[0]) not in region_set else None
     if candidate:
         candidate = _SUFFIXES.sub("", _PREFIXES.sub("", candidate)).strip() or None
+        if candidate and fold(candidate) in _NOT_A_CITY:
+            candidate = None
     return LocationInfo(candidate, country_ok)

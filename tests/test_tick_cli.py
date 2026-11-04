@@ -135,12 +135,12 @@ def test_hello_is_sent_once_after_the_seed_and_retried_until_it_lands(settings, 
 def test_serve_survives_a_crashing_tick_and_keeps_going(settings, con, monkeypatch):
     calls = []
 
-    def fake_tick(svc):
+    def fake_ticks(services):
         calls.append(1)
         if len(calls) == 2:
             raise RuntimeError("boom")
-        return {"ran": None}
-    monkeypatch.setattr(cli, "tick", fake_tick)
+        return {"linkedin": {"ran": None}}
+    monkeypatch.setattr(cli, "run_ticks", fake_ticks)
     sleeps = []
     assert cli.serve(None, settings, 300, sleep=sleeps.append, max_ticks=3) == 0
     assert len(calls) == 3 and len(sleeps) == 3 and all(1 <= s <= 300 for s in sleeps)

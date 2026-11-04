@@ -7,6 +7,7 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src src
-RUN pip install --no-cache-dir .
+# The [indeed] extra brings python-jobspy==1.1.82 (pinned in pyproject.toml) for the Indeed source.
+RUN pip install --no-cache-dir ".[indeed]"
 COPY config config
 CMD ["hr-job-alerts", "tick"]

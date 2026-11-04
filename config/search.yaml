@@ -14,12 +14,31 @@ queries:
   - {name: recruiter,  keywords: 'recruteur OR recruiter OR "talent acquisition" OR sourcer OR "chargé de recrutement"'}
   - {name: hr_roles,   keywords: 'RH OR HR OR paie OR "assistant RH" OR "business partner"'}
 
+# Sources with their own queries (a source not listed here uses `queries` above).
+source_queries:
+  # Indeed: NO keywords. Indeed's results are filtered by title rules here, not by its keyword search, which also matches
+  # descriptions and misses titles the terms do not contain. Measured live on 2026-11-04 over the same 24 h window: the
+  # keyword-free sweep returned all 518 Morocco postings in 6 requests; three keyword queries (OR over recruiter and HR
+  # terms) returned 50 rows, every one of them inside the sweep, and missed a real HR title the sweep found
+  # ("Responsable Formation"). So the sweep has full recall and is cheaper (1 request per poll against 3). To go back to
+  # keyword queries (fewer rows downloaded), replace this entry with queries like the LinkedIn ones above.
+  indeed:
+    - {name: sweep, keywords: null}
+
 # Titles that merely announce a hire for some other role (public-sector competitions, mass hiring ads).
 exclude_title_patterns:
   - '\bconcours\b'
   - '\brecrutement d (?:un|une)\b'
   - '\brecrutement (?:massif|en masse)\b'
   - '\brecrutements? (?:de|des) \d'   # "Recrutement de 20 conseillers": a mass-hiring ad for another role
+  # Hire ads for some other role, very common on Indeed Morocco (call centres, sales): "Recrutement téléconseillers",
+  # "RECRUTEMENT – THÉRAPEUTE", "Offre de recrutement — mobilier de bureau", "... | RECRUTEMENT URGENT". The widened
+  # recruitment rules below matched them as "Recruiter / TA". Checked on 1,182 real titles (Indeed and LinkedIn): these two
+  # patterns remove exactly 24, every one a hire ad for a non-HR role, and nothing else. A title that also names an HR
+  # term, or an HR role word right before "recrutement", stays ("Recrutement de Responsable des Ressources Humaines",
+  # "Chargé(e) de recrutement - URGENT"). When unsure the title is kept: recall over precision.
+  - '^(?:offres? de )?recrutement\b(?!.*\b(?:rh|hr|ressources? humaines?|human resources|recruteu(?:r|se)s?|recruiters?|talent|recrutement)\b)'
+  - '^(?!.*\b(?:rh|hr|ressources? humaines?|human resources|recruteu(?:r|se)s?|recruiters?|talent)\b)(?!.*\b(?:charge|chargee|responsable|gestionnaire|consultants?|specialiste|attache|attachee|agent|stagiaire|stage|assistant|assistante|coordinat\w+)\b.{0,15}\brecrutement\b).*\brecrutement (?:urgent|immediat)\b'
 
 families:
   - name: recruitment_support

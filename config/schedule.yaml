@@ -38,3 +38,24 @@ failure_alerts:
   after_consecutive: 2
   repeat_hours: 12
   empty_audits_before_alert: 2
+
+# Per-source overrides, merged over the defaults above (the defaults are LinkedIn's). A source with no entry here uses them as they are.
+per_source:
+  indeed:
+    # Indeed costs nothing per posting, so windows can be generous; the limit is politeness. A keyword-free poll is
+    # normally ONE request (up to 100 rows a page; about 520 new Morocco postings a day, measured 2026-11-04).
+    # `hours_old` works in whole hours: a 120-minute window is 2 hours.
+    fast:
+      interval_minutes: 10
+      window_minutes: 120
+      max_window_minutes: 2880      # the Monday morning poll covers Saturday night and Sunday
+    # Same sweep over 24 h every 6 h: catches postings Indeed lists late, and proves the source is alive.
+    audit:
+      interval_hours: 6
+      window_hours: 24
+      max_window_hours: 48
+    # Pages are 100 rows. These are ceilings, not costs: a poll stops at the last page, so a 2 h window is still 1 request.
+    pages_by_window_minutes: [[180, 3], [720, 5], [1440, 8], [2880, 14]]
+    seed:
+      window_hours: 48              # at least the widest normal window, so no older posting can look new later
+      max_pages: 14

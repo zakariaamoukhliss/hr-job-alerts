@@ -9,3 +9,12 @@ linkedin:
   run_timeout_seconds: 240
   status_poll_seconds: 3
   max_charge_multiplier: 1.5        # per-run charge cap = pages x 10 jobs x price x this
+
+# Indeed Morocco through JobSpy 1.1.82 (docs/spike.md, docs/decisions.md). Its own API host (apis.indeed.com) disallows
+# generic agents in robots.txt; the user's per-source override is on record in docs/decisions.md. No account, no proxy, no cost.
+indeed:
+  enabled: true
+  country: morocco                 # JobSpy country name: selects ma.indeed.com and the MA header, so no `location` is sent
+  request_delay_seconds: 3         # between queries (a poll normally sends one query, so this rarely applies)
+  run_timeout_seconds: 120         # hard stop for a whole fetch: a stuck call can never hold up LinkedIn polling
+  fail_on_empty: true              # a keyword-free search that returns nothing at all is a block or a change, never "quiet"
