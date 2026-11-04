@@ -1,0 +1,11 @@
+# Sources are plug-ins. LinkedIn is read through a hosted Apify actor because its guest endpoint refuses datacenter IPs
+# (docs/spike.md). The actor's residential proxy is OFF unless asked for, so it is always asked for here.
+linkedin:
+  enabled: true
+  actor: practicaltools~linkedin-jobs
+  location: Morocco
+  proxy_groups: [RESIDENTIAL]
+  fetch_description: false          # never: descriptions carry contact details and cost extra (CLAUDE.md principle 1)
+  run_timeout_seconds: 240
+  status_poll_seconds: 3
+  max_charge_multiplier: 1.5        # per-run charge cap = pages x 10 jobs x price x this

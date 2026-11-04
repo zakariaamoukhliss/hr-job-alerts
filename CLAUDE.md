@@ -28,21 +28,22 @@ Personal job-search tool for one user. It polls job boards several times a day f
 - Pin `python-jobspy==1.1.82`. Changing the pin needs a row in decisions.md.
 - `--seed` fills the DB silently, with no alerts. It is also how a source added later is introduced, so a new source never floods the phone with old postings.
 - Anonymous employers ("confidentiel", no company) are never merged across sources.
-- Railway cron schedules are UTC and only approximate. The app, not the cron expression, decides whether a poll is due, using the schedule in config interpreted in `Africa/Casablanca` (Morocco moves to UTC+0 during Ramadan).
+- Railway cron schedules are UTC and only approximate. The app, not the cron expression, decides whether a poll is due, using the schedule in config interpreted in `Africa/Casablanca`. Never hard-code an offset: Morocco's changed in 2026 (tzdata 2026e/2026f: UTC+0 permanently from 2026-09-20), so only the pinned `tzdata` package is used and the container's system tz database is ignored.
+- Telegram's bot token sits in the request URL. No error message or log line may ever include a requests exception text or a URL for it; only the exception class name and Telegram's own description.
 - Log every non-obvious decision in `docs/decisions.md` (Date | Status | Decision | Why).
 - Sandbox lesson: the old cloud sandbox blocked the job domains until its network policy was changed. If a domain is denied, tell the user which domain to allow; do not work around it.
 
 ## Phase gates (stop for user approval at each)
 0 Spike (findings only, in `docs/spike.md`; throwaway probes live in `spike/`, nothing imports them, no pipeline code) -> 1 Skeleton, SQLite, one source, the Telegram notifier, silent seeding -> 2 The other two sources and cross-source dedupe -> 3 Scheduling on the chosen host, health checks, runbook.
 
-**Current: Phase 0, spike finished and waiting for the user's approval of the findings and the Phase 1 proposal (docs/spike.md section 13, decisions.md OPEN 20). LinkedIn works through the hosted Apify actor (approved), Indeed works, Rekrute was refused (HTTP 403) and moves to Phase 2. No production code; do not write any before the spike is approved.**
+**Current: Phase 1 built and tested (95 tests, plus one live run against the real Apify actor): LinkedIn source, SQLite, silent seed, Telegram notifier, scheduler, budget guard, failure alerts, Dockerfile. Not deployed yet: waiting for the user to rotate the Telegram token (it was pasted in chat), set the three variables, create the Railway service with a volume at /data, and review (decisions.md OPEN 18 to 23). Phase 2 = Indeed, cross-source dedupe, Rekrute decision. Stop for approval at the Phase 1 gate.**
 
-## Layout (target, created from Phase 1)
-`config/` (search, sources, schedule, notify yaml) · `src/<package>/{sources,pipeline,storage,notify}` · `tests/fixtures` (trimmed saved records, no emails, no descriptions) · `data/` (gitignored locally; on Railway the SQLite file and snapshots live on a mounted volume) · `docs/` · `spike/` (throwaway)
+## Layout
+`config/` (search, sources, schedule, notify yaml) · `src/hr_job_alerts/` (`cli.py`, `config.py`, `titles.py`, `location.py`, `schedule.py`, `budget.py`, `health.py`, `lock.py`, `snapshots.py`, `sources/` (`base`, `apify`, `linkedin`), `storage/db.py`, `pipeline/` (`poll`, `deliver`), `notify/telegram.py`) · `tests/` (fixtures are saved real records, no emails, no descriptions) · `data/` (gitignored locally; on Railway the SQLite file and snapshots live on a volume at /data) · `docs/` · `spike/` (throwaway Phase 0 probes and saved results) · `Dockerfile`, `README.md`
 
 ## Reuse from job-radar
 Take shape and small pieces from: `sources/_jobspy.py` (adapter, `_split_location`), `sources/base.py` (Source, SourceError), `sources/rekrute.py` (card parser, retry on 429/5xx), `retry.py`, `storage/db.py` (idempotent upsert, runs table), `pipeline/dedupe.py` (company key + token similarity), `docs/sources.md` (recon notes). Do not carry over: Excel output, LLM labelling, IT scoring, weekly orchestration, the new/open/missing/closed lifecycle.
 
 ## Dev notes
-- Setup and commands go in `README.md` (Phase 1). Tests: `pytest`, fixtures are trimmed JobSpy/Rekrute records.
-- Sources implement `fetch()` (network, fills `last_raw`) and a pure `parse(records)`.
+- Setup, commands and Railway steps are in `README.md`. Tests: `pytest` (nothing in the suite touches the network).
+- Sources implement `fetch(plan)` (network, fills `last_raw`, raises `SourceError` carrying any partial results) and a pure `parse(records)`.

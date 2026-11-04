@@ -1,0 +1,40 @@
+# When to poll. Railway cron fires every 5 minutes (UTC, approximate); the app decides what is due, using this file
+# in Africa/Casablanca time. Morocco's offset has changed before (tzdata 2026e/2026f: UTC+0 permanently since
+# 2026-09-20), so the offset is never hard-coded: it comes from the pinned `tzdata` package.
+timezone: Africa/Casablanca
+active_days: [mon, tue, wed, thu, fri, sat]
+active_hours: {start: "07:00", end: "22:00"}
+
+# Fast poll: newest postings only. A job is billed at every poll while it is inside the window, so cost scales with
+# window / interval, not with how often we poll (docs/spike.md section 13).
+fast:
+  interval_minutes: 10
+  window_minutes: 30        # base window; widened automatically after a gap, see below
+  max_window_minutes: 1440
+
+# Audit sweep: wider window, same queries. Anything it finds that the fast poll never returned is a "late catch".
+audit:
+  interval_hours: 6
+  window_hours: 8
+  max_window_hours: 24
+
+# After a gap (night, outage, missed ticks) the window grows to cover the time since the last good poll, keeping the
+# same lag allowance (window minus interval) as normal. Pages grow with the window because each page is 10 jobs.
+pages_by_window_minutes: [[60, 1], [240, 2], [720, 4], [1440, 6]]
+
+seed:
+  window_hours: 24
+  max_pages: 3
+
+# Apify's Free plan stops hard at $5 a month; the user's total budget is $10 (decisions.md).
+budget:
+  slow_at_usd: 4.00
+  stop_at_usd: 4.50
+  slow_interval_minutes: 30
+  price_per_job_usd: 0.001
+
+# Failure alerts go through Telegram too, throttled.
+failure_alerts:
+  after_consecutive: 2
+  repeat_hours: 12
+  empty_audits_before_alert: 2

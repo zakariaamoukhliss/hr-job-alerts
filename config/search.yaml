@@ -1,0 +1,106 @@
+# What we look for. Titles are matched after folding (lowercase, accents stripped, punctuation to spaces).
+# The first family that matches is the primary one and goes on the alert. Rules come from the Phase 0 spike
+# (spike/common.py) and were corrected against real titles: see docs/spike.md section 8.
+country:
+  name: Morocco
+  tokens: [ma, morocco, maroc]       # a location ending in one of these is Morocco; another country token is dropped
+  # Rows with no country signal at all are kept: the query itself is scoped to Morocco.
+  regions: [casablanca-settat, rabat-sale-kenitra, tanger-tetouan-al hoceima, fes-meknes, marrakech-safi, souss-massa,
+            oriental, beni mellal-khenifra, draa-tafilalet, laayoune-sakia el hamra, guelmim-oued noun, dakhla-oued ed-dahab]
+
+# Three focused queries per poll: one OR query of everything misses real jobs (docs/spike.md section 12).
+queries:
+  - {name: hr_general, keywords: 'ressources humaines'}
+  - {name: recruiter,  keywords: 'recruteur OR recruiter OR "talent acquisition" OR sourcer OR "chargé de recrutement"'}
+  - {name: hr_roles,   keywords: 'RH OR HR OR paie OR "assistant RH" OR "business partner"'}
+
+# Titles that merely announce a hire for some other role (public-sector competitions, mass hiring ads).
+exclude_title_patterns:
+  - '\bconcours\b'
+  - '\brecrutement d (?:un|une)\b'
+  - '\brecrutement (?:massif|en masse)\b'
+
+families:
+  - name: recruitment_support
+    label: 'Recruitment support'
+    patterns:
+      - '\b(?:assistant|assistante|coordinat\w+|coordinator|support)\b.{0,25}\b(?:recrutement|recruitment|recruiting|talent acquisition)\b'
+      - '\b(?:recruitment|recruiting|talent acquisition)\b.{0,15}\b(?:assistant|coordinator|coordinateur|coordinatrice|admin)\b'
+  - name: core_recruiter
+    label: 'Recruiter / TA'
+    patterns:
+      - '\brecruteu(?:r|se)s?\b'
+      - '\brecruiters?\b'
+      - '\btalent acquisition\b'
+      - '\b(?:charge|chargee)s? (?:de |du |des )?recrutement'
+      - '\bresponsables? (?:du |de |des )?recrutement'
+      - '\bgestionnaires? (?:de |du |des )?recrutement'
+      - '\bconsultants? (?:en |de |du )?recrutement'
+      - '\brecruitment (?:specialist|consultant|manager|partner|officer|lead|advisor)\b'
+      - '\bheads? of (?:talent|recruitment)\b'
+      - '\bresponsables? talent\b'
+      - '\bta (?:specialist|partner|manager|lead)\b'
+      - '\b(?:rh|hr|ressources? humaines?)\b.{0,20}\brecrutement\b'
+      - '\brecrutement\b.{0,20}\b(?:rh|hr|ressources? humaines?)\b'
+      - '^recrutement\b(?! d (?:un|une)\b)(?! massif)'
+      - '\b(?:charge|chargee|consultants?|responsables?|specialistes?|gestionnaires?|attache|attachee)s?\b.{0,25}\brecrutement\b'
+  - name: sourcing
+    label: 'Sourcing'
+    patterns:
+      - '\bsourc(?:eu(?:r|se)|er)s?\b'
+      - '\btalent sourc'
+  - name: hr_business_partner
+    label: 'HR business partner'
+    patterns:
+      - '\bhr business partner\b'
+      - '\bhrbp\b'
+      - '\bbusiness partner (?:rh|ressources? humaines?|hr)\b'
+      - '\bpartenaire (?:rh|ressources? humaines?)\b'
+  - name: payroll_benefits
+    label: 'Payroll & benefits'
+    patterns:
+      - '\bpaie\b'
+      - '\bpayroll\b'
+      - '\bremuneration\b'
+      - '\bc ?& ?b\b'
+      - '\bcompensation (?:and|&) benefits\b'
+      - '\bavantages sociaux\b'
+  - name: training
+    label: 'Training'
+    patterns:
+      - '\b(?:charge|chargee|responsable|gestionnaire|coordinateur|coordinatrice|manager|specialist|assistant|assistante)s?\b.{0,20}\bformations?\b'
+      - '\bl ?& ?d\b'
+      - '\blearning (?:and|&) development\b'
+      - '\btraining (?:manager|specialist|coordinator)\b'
+  - name: hr_management
+    label: 'HR management'
+    patterns:
+      - '\bdrh\b'
+      - '\bdirecteu?r(?:trice)? (?:des )?(?:rh|ressources? humaines?)\b'
+      - '\bresponsables? (?:des |de la |du )?(?:rh|ressources? humaines?)\b'
+      - '\bhr (?:manager|director|head)\b'
+      - '\bhead of (?:hr|human resources|people)\b'
+      - '\bhuman resources (?:manager|director|head)\b'
+      - '\brrh\b'
+  - name: hr_generalist_admin
+    label: 'HR generalist / admin'
+    patterns:
+      - '\bgeneralistes? (?:rh|hr|ressources? humaines?)\b'
+      - '\bhr (?:generalist|assistant|officer|administrator|admin|coordinator|specialist|advisor|executive|intern)\b'
+      - '\b(?:assistant|assistante|charge|chargee|gestionnaire|collaborateur|collaboratrice|technicien|technicienne|agent|administrateur|administratrice|responsable|manager|officer|specialist|coordinat\w+|conseiller|conseillere)s?\b.{0,25}\b(?:rh|ressources? humaines?|hr|du personnel)\b'
+      - '\badministration du personnel\b'
+      - '\bstage.{0,15}\b(?:rh|ressources? humaines?)\b'
+      - '\b(?:rh|ressources? humaines?)\b.{0,15}\bstage'
+  - name: other_hr
+    label: 'Other HR'
+    patterns:
+      - '\bemployer branding\b'
+      - '\brelations sociales\b'
+      - '\btalent management\b'
+      - '\bpeople (?:and|&) culture\b'
+      - '\bpeople partner\b'
+      - '\bpeople (?:strategy|operations|experience|team)\b'
+      - '\bressources? humaines?\b'
+      - '\bhuman resources\b'
+      - '\brh\b'
+      - '\bhr\b'

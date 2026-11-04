@@ -1,0 +1,7 @@
+telegram:
+  send_interval_seconds: 1.1        # Telegram allows about one message a second to a single chat
+  disable_link_preview: true
+  max_pending_age_hours: 12         # alerts older than this are dropped on recovery instead of flooding the chat
+  # Storm guard: after an outage, or a parser change that alters IDs, every posting looks new.
+  batch_above: 15                   # more than this many in one cycle: one batched message
+  hold_above: 60                    # more than this: hold them and warn instead of sending
