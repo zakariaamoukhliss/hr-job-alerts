@@ -174,6 +174,10 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 2026-11-04 | Proposed | `hr-job-alerts telegram-chat-id` prints the chat id(s) that messaged the bot (id and type only, no names). | The user has no machine; this avoids hunting for the id. |
 | 2026-11-04 | Proposed | `python-jobspy==1.1.82` is not a dependency yet; it is an optional extra (`indeed`) for Phase 2, pin unchanged. | Keeps the image small until Indeed is built. |
 | 2026-11-04 | Verified | Live test (real Apify actor, temporary database, Telegram off, about $0.01): fetch, parse, filter and store worked; repeating the same poll found 0 new. 95 tests pass; nothing in them touches the network. | The chain works against the real source. Telegram delivery is untested live: no bot credentials in this session. |
+| 2026-11-04 | Verified | Telegram connected. `telegram-chat-id` found the one private chat with the bot after the user sent `/start` (the first try returned nothing: Telegram keeps unread updates about 24 h, so an older `/start` had expired). `notify-test` reported `sent`. The chat id is not recorded in the repo. | The token works, there is no webhook on the bot, and the chat id is set as `TELEGRAM_CHAT_ID` by the user (cloud environment and Railway). Arrival of the test message on the phone: no problem reported by the user. |
+| 2026-11-04 | Verified | **A Railway cron service can mount a volume** (answers OPEN 7 and 21). Service from the root Dockerfile, volume at `/data`, cron `*/5 * * * *`. The deploy log shows the volume mounted on each container start, starts at 09:30:58 and 09:35:58 UTC, and the second run did not re-seed, so the SQLite state survived between runs. The `hr-job-alerts serve` fallback was not needed. | Cron stays the mode; the always-on service (about $1 to $1.5 a month) is not required. |
+| 2026-11-04 | Verified | First live run on Railway, 09:31 UTC: `linkedin seed: status=ok items=23 matched=10 new=10 window=86400s cost~$0.050`. About 30 s from container start to finish. 10 HR postings in Morocco were marked known silently; the cost estimate is raw rows (about 50 before the cross-query dedupe) at $0.001. The next tick (09:36) returned `ran: None, mode: normal, delivered: 0`, which is correct: the fast poll is due 10 minutes after the seed started. | The deployed chain (build, volume, Apify, DB, config) works end to end. Seed spend about $0.05 of the $4.50 monthly limit. |
+| 2026-11-04 | Verified | Not yet observed on Railway: the "hr-job-alerts is running" hello message arriving (no send-failure line in the pasted log, arrival unconfirmed), the first fast poll (expected on the tick after 09:40 UTC), a real alert for a posting listed after the seed, the 6-hourly audit, and `status` output. | These are what the Phase 1 gate (OPEN 23) should be judged on. |
 
 ## Proposed after the spike (to be approved with the spike)
 
@@ -228,7 +232,7 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 4 | Create the Telegram bot with BotFather. Keep the token and chat id private: they go into Railway variables and `.env`, never into chat or git. | User | The Phase 1 notifier test. |
 | 5 | ~~Say which Railway plan.~~ Done: Pro. | User | Nothing. |
 | 6 | Confirm the reading of "all job offers" (no employer filtering). | User | The title rules. |
-| 7 | Whether a Railway cron service can mount a volume. (Egress is answered: Indeed works, LinkedIn is refused.) | Tested in Phase 3 | Choosing between cron and an always-on service. |
+| 7 | ~~Whether a Railway cron service can mount a volume.~~ Done 2026-11-04: yes. (Egress is answered: Indeed works, LinkedIn is refused.) | Tested live | Nothing. |
 | 8 | Push-or-digest policy per HR family. | Decided from the spike's per-family volume | Notifier behaviour in Phase 1. |
 | 9 | ~~Run the Rekrute probe.~~ Done: HTTP 403 on the first request. | User | Nothing. |
 | 10 | ~~Run the Railway probe.~~ Done for LinkedIn (429 on the first request). Indeed log arrived partial; the rest is nice to have. | User | Nothing blocking. |
@@ -242,6 +246,6 @@ Source: the JobSpy 1.1.82 wheel downloaded from PyPI and read (not run). No job-
 | 18 | ~~Create the Telegram bot.~~ Created (t.me/ZakJobsbot). **Revoke the pasted token** with BotFather and set the new one as `TELEGRAM_BOT_TOKEN` (cloud environment, then Railway), never in chat. | User | Telegram delivery. |
 | 19 | Delete the throwaway Rekrute probe service on Railway. | User | Nothing; stops it idling. |
 | 20 | ~~Approve the spike and Phase 1.~~ Done 2026-11-04. | User | Nothing. |
-| 21 | Create a second Railway service from this repo (root Dockerfile), variables `APIFY_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, a volume at `/data`, cron `*/5 * * * *`. Steps in README. Tell me if the dashboard will not attach a volume to a cron service. | User | The first live run. |
-| 22 | Send `/start` to the bot, then tell me; with `TELEGRAM_BOT_TOKEN` in the new session's environment I run `telegram-chat-id` and give you the number for `TELEGRAM_CHAT_ID`. | User, then Claude | Telegram delivery. |
+| 21 | ~~Create a second Railway service from this repo.~~ Done 2026-11-04: root Dockerfile, three variables, volume at `/data`, cron `*/5 * * * *`. The dashboard did attach the volume to a cron service. | User | Nothing. |
+| 22 | ~~Send `/start` to the bot; Claude runs `telegram-chat-id`.~~ Done 2026-11-04: chat id found and set by the user, `notify-test` sent. | User, then Claude | Nothing. |
 | 23 | Review Phase 1 after the first live day and approve the gate (then Phase 2: Indeed, cross-source dedupe, Rekrute decision). | User | Phase 2. |
