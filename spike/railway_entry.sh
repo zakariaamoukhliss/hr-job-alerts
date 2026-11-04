@@ -1,8 +1,9 @@
 #!/bin/sh
 # THROWAWAY entrypoint for the one-shot Railway probe service. Not production code.
-# PROBES is a space-separated list of: rekrute linkedin indeed. Default: rekrute only (LinkedIn already returned
-# a 429 from this host, so it is not hit again unless PROBES asks for it).
-PROBES="${PROBES:-rekrute}"
+# PROBES is a space-separated list of: rekrute linkedin indeed. Default: NOTHING. The probes are finished (Rekrute
+# returned 403, LinkedIn 429), and a service that tracks `main` redeploys on every push, so a default probe would hit
+# the sites again on each push. Set PROBES explicitly to run one.
+PROBES="${PROBES:-}"
 mkdir -p /tmp/out
 for p in $PROBES; do
   case "$p" in
