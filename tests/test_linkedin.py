@@ -72,3 +72,25 @@ def test_full_pages_trigger_one_bigger_fetch(settings):
     src = make_source(settings, run)
     got = src.fetch(FetchPlan([Query("q", "x")], 1800, 1))
     assert calls == [1, 2] and len(got) == 17
+
+
+def test_when_every_query_fails_the_same_way_the_alert_says_it_once(settings):
+    def run(a, body, cap):
+        raise ApifyError("start run: HTTP 401 [user-or-token-not-found]: the Apify token was rejected", "auth", 401)
+    src = make_source(settings, run)
+    with pytest.raises(SourceError) as e:
+        src.fetch(FetchPlan([Query("a", "x"), Query("b", "y"), Query("c", "z")], 1800, 1))
+    msg = str(e.value)
+    assert msg.count("token was rejected") == 1 and "3 of 3 LinkedIn queries failed (auth)" in msg
+    assert "a:" not in msg and "b:" not in msg, "no per-query prefixes when everything failed alike"
+
+
+def test_different_failures_keep_their_query_names(settings):
+    def run(a, body, cap):
+        if body["keywords"] == "x":
+            raise ApifyError("start run: HTTP 401: rejected", "auth", 401)
+        raise ApifyError("run R ended FAILED", "run")
+    src = make_source(settings, run)
+    with pytest.raises(SourceError) as e:
+        src.fetch(FetchPlan([Query("a", "x"), Query("b", "y")], 1800, 1))
+    assert "a: start run: HTTP 401" in str(e.value) and "b: run R ended FAILED" in str(e.value)

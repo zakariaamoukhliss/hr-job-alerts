@@ -77,7 +77,7 @@ class LinkedInApifySource(Source):
 
     def fetch(self, plan: FetchPlan) -> list[RawPosting]:
         records: dict[str, dict] = {}
-        errors: list[str] = []
+        errors: list[tuple[str, str]] = []
         self.last_runs = []
 
         def one(q):
@@ -90,7 +90,7 @@ class LinkedInApifySource(Source):
             results = list(ex.map(one, plan.queries))
         for q, items, stats in results:
             if isinstance(items, ApifyError):
-                errors.append(f"{q.name}: {items}")
+                errors.append((q.name, str(items)))
                 self.last_runs.append({"query": q.name, "error": str(items), "kind": items.kind})
                 continue
             self.last_runs.append(stats)
@@ -102,6 +102,11 @@ class LinkedInApifySource(Source):
         postings = self.parse(self.last_raw)
         if errors:
             kinds = ", ".join(sorted({r.get("kind", "?") for r in self.last_runs if "error" in r}))
-            raise SourceError(f"{len(errors)} of {len(plan.queries)} LinkedIn queries failed ({kinds}): " + "; ".join(errors),
+            grouped: dict[str, list[str]] = {}
+            for name, text in errors:
+                grouped.setdefault(text, []).append(name)  # identical failures (a dead token fails all queries) are said once
+            everything_failed_alike = len(grouped) == 1 and len(errors) == len(plan.queries)
+            detail = "; ".join(text if everything_failed_alike else f"{', '.join(names)}: {text}" for text, names in grouped.items())
+            raise SourceError(f"{len(errors)} of {len(plan.queries)} LinkedIn queries failed ({kinds}): {detail}",
                               partial=postings, partial_raw=self.last_raw)
         return postings

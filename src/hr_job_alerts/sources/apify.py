@@ -40,17 +40,33 @@ class ApifyClient:
         return s
 
     @staticmethod
-    def _raise_for(status: int, what: str) -> None:
-        if status in (401, 403):
-            raise ApifyError(f"{what}: HTTP {status} (token rejected, or the plan's credit is used up)", "auth", status)
+    def _detail(resp) -> str:
+        """Apify's own error type, e.g. 'user-or-token-not-found' (letters, digits and hyphens only), so an alert can say
+        which problem it is instead of guessing. Never includes anything from the request."""
+        try:
+            err = resp.json().get("error")
+            t = err.get("type") if isinstance(err, dict) else None
+        except Exception:  # noqa: BLE001 - a body that is not JSON just means no detail
+            return ""
+        return f" [{t}]" if isinstance(t, str) and t.replace("-", "").replace("_", "").isalnum() and len(t) <= 60 else ""
+
+    @classmethod
+    def _raise_for(cls, status: int, what: str, resp=None) -> None:
+        d = cls._detail(resp) if resp is not None else ""
+        if status == 401:
+            raise ApifyError(f"{what}: HTTP 401{d}: the Apify token was rejected (invalid, revoked or mistyped). "
+                             "Create a new token in Apify and update APIFY_TOKEN", "auth", status)
         if status == 402:
-            raise ApifyError(f"{what}: HTTP 402 (payment required: credit used up)", "payment", status)
+            raise ApifyError(f"{what}: HTTP 402{d}: payment required, the plan's credit is used up", "payment", status)
+        if status == 403:
+            raise ApifyError(f"{what}: HTTP 403{d}: access denied (the plan's usage limit may be reached, or the token lacks permission)",
+                             "forbidden", status)
         if status == 429:
-            raise ApifyError(f"{what}: HTTP 429 (rate limited)", "rate", status)
+            raise ApifyError(f"{what}: HTTP 429{d} (rate limited)", "rate", status)
         if status >= 500:
-            raise ApifyError(f"{what}: HTTP {status}", "server", status)
+            raise ApifyError(f"{what}: HTTP {status}{d}", "server", status)
         if status >= 400:
-            raise ApifyError(f"{what}: HTTP {status}", "run", status)
+            raise ApifyError(f"{what}: HTTP {status}{d}", "run", status)
 
     def _request(self, s, method, url, retries=2, **kw):
         """One request with a short retry on connection errors, 429 and 5xx. Error text never contains the token."""
@@ -63,7 +79,7 @@ class ApifyClient:
             else:
                 if r.status_code == 429 or r.status_code >= 500:
                     try:
-                        self._raise_for(r.status_code, f"{method} {url.split('/v2/')[-1].split('?')[0]}")
+                        self._raise_for(r.status_code, f"{method} {url.split('/v2/')[-1].split('?')[0]}", r)
                     except ApifyError as e:
                         last = e
                 else:
@@ -76,7 +92,7 @@ class ApifyClient:
         s = self._s()
         r = self._request(s, "POST", f"{API}/acts/{actor}/runs",
                           params={"maxTotalChargeUsd": f"{max_charge_usd:.4f}", "timeout": int(timeout_s)}, json=body)
-        self._raise_for(r.status_code, "start run")
+        self._raise_for(r.status_code, "start run", r)
         run = r.json()["data"]
         run_id, t0 = run["id"], self._clock()
         while run["status"] in ("READY", "RUNNING"):
@@ -87,12 +103,12 @@ class ApifyClient:
                     raise ApifyError(f"run {run_id[:6]} did not finish within {timeout_s} s", "timeout")
             self._sleep(poll_s)
             r = self._request(s, "GET", f"{API}/actor-runs/{run_id}")
-            self._raise_for(r.status_code, "poll run")
+            self._raise_for(r.status_code, "poll run", r)
             run = r.json()["data"]
         if run["status"] not in ("SUCCEEDED", "ABORTED"):  # FAILED, TIMED-OUT
             raise ApifyError(f"run {run_id[:6]} ended {run['status']}", "run")
         r = self._request(s, "GET", f"{API}/datasets/{run['defaultDatasetId']}/items", params={"format": "json", "clean": "true"})
-        self._raise_for(r.status_code, "read items")
+        self._raise_for(r.status_code, "read items", r)
         items = r.json()
         if not isinstance(items, list):
             raise ApifyError("unexpected dataset response", "run")
@@ -101,5 +117,5 @@ class ApifyClient:
     def month_usage_usd(self) -> float:
         """Month-to-date usage of the account, from the limits endpoint (it holds no secrets, unlike /users/me)."""
         r = self._request(self._s(), "GET", f"{API}/users/me/limits")
-        self._raise_for(r.status_code, "read usage")
+        self._raise_for(r.status_code, "read usage", r)
         return float(r.json()["data"]["current"]["monthlyUsageUsd"])
